@@ -21,6 +21,13 @@ export async function requireCompanyAdmin() {
   return user;
 }
 
+/** Company admins and project admins can create projects. */
+export async function requireProjectCreator() {
+  const user = await requireUser();
+  if (!user.isCompanyAdmin && user.role !== "PROJECT_ADMIN") redirect("/");
+  return user;
+}
+
 /** Returns the project and the user's effective role. Company admins act as project admins everywhere. */
 export async function requireProject(projectId: string, need: "MEMBER" | "ADMIN" = "MEMBER") {
   const user = await requireUser();
@@ -34,6 +41,8 @@ export async function requireProject(projectId: string, need: "MEMBER" | "ADMIN"
     role = (m?.role as "ADMIN" | "MEMBER" | undefined) ?? null;
   }
   if (!role) notFound();
+  // Project Members can only build packages, even if a project lists them as an admin.
+  if (!user.isCompanyAdmin && user.role === "MEMBER") role = "MEMBER";
   if (need === "ADMIN" && role !== "ADMIN") redirect(`/projects/${projectId}`);
   return { user, project, role, isAdmin: role === "ADMIN" };
 }

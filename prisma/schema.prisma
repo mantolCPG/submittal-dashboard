@@ -15,7 +15,10 @@ model User {
   id             String          @id @default(cuid())
   email          String          @unique
   name           String?
-  isCompanyAdmin Boolean         @default(false)
+  isCompanyAdmin Boolean         @default(false) // kept in step with role == COMPANY_ADMIN
+  role           String          @default("MEMBER") // COMPANY_ADMIN | PROJECT_ADMIN | MEMBER
+  firstName      String          @default("")
+  lastName       String          @default("")
   createdAt      DateTime        @default(now())
   lastSignInAt   DateTime?
   memberships    ProjectMember[]

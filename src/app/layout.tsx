@@ -5,6 +5,7 @@ import { currentUser } from "@/lib/session";
 import { signOut } from "@/auth";
 import { NavLinks } from "@/components/NavLinks";
 import { InstallApp } from "@/components/InstallApp";
+import { roleLabel } from "@/lib/roles";
 
 export const metadata: Metadata = {
   title: "Submittals",
@@ -45,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <>
                   <div className="hidden text-right sm:block">
                     <div className="text-[13px] font-medium text-slate-800">{user.name ?? user.email}</div>
-                    <div className="text-[11px] text-slate-500">{user.isCompanyAdmin ? "Company admin" : user.email}</div>
+                    <div className="text-[11px] text-slate-500">{roleLabel(user.role)}</div>
                   </div>
                   <span className="grid h-8 w-8 place-items-center rounded-full text-xs font-semibold text-white" style={{ background: "linear-gradient(145deg, #3a3a3c, #2c2c2e)", boxShadow: "inset 0 0 0 0.5px rgb(255 255 255 / 0.2)" }}>
                     {initials}

@@ -29,8 +29,8 @@ if (demoMode) {
         const role = String(creds?.role ?? "MEMBER");
         const user = await prisma.user.upsert({
           where: { email },
-          update: { isCompanyAdmin: role === "COMPANY_ADMIN" },
-          create: { email, name: email.split("@")[0], isCompanyAdmin: role === "COMPANY_ADMIN" },
+          update: { isCompanyAdmin: role === "COMPANY_ADMIN", role },
+          create: { email, name: email.split("@")[0], isCompanyAdmin: role === "COMPANY_ADMIN", role },
         });
         // Project roles: join every project with the chosen role so each role can be tried right away.
         if (role !== "COMPANY_ADMIN") {
@@ -68,8 +68,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const isAdmin = adminEmails().includes(email);
       await prisma.user.upsert({
         where: { email },
-        update: { name: user.name ?? undefined, lastSignInAt: new Date(), ...(isAdmin ? { isCompanyAdmin: true } : {}) },
-        create: { email, name: user.name ?? null, isCompanyAdmin: isAdmin, lastSignInAt: new Date() },
+        update: { name: user.name ?? undefined, lastSignInAt: new Date(), ...(isAdmin ? { isCompanyAdmin: true, role: "COMPANY_ADMIN" } : {}) },
+        create: { email, name: user.name ?? null, isCompanyAdmin: isAdmin, role: isAdmin ? "COMPANY_ADMIN" : "MEMBER", lastSignInAt: new Date() },
       });
       return true;
     },

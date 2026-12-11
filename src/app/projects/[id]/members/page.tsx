@@ -43,6 +43,7 @@ export default async function Members({ params }: { params: Promise<{ id: string
           <form action={inviteMember.bind(null, id)} className="mt-3 space-y-3">
             <textarea name="emails" rows={3} className="input" placeholder="name@company.com, other@company.com" required />
             <select name="role" className="input">
+              <option value="DEFAULT">Role from their company role</option>
               <option value="MEMBER">Member</option>
               <option value="ADMIN">Project admin</option>
             </select>

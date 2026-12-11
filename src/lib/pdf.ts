@@ -1,4 +1,4 @@
-import { PDFDocument, PDFPage, StandardFonts, rgb, degrees, PDFFont, PDFName, PDFArray, PDFRawStream, PDFRef } from "pdf-lib";
+import { PDFDocument, PDFPage, StandardFonts, rgb, degrees, PDFFont, PDFName, PDFArray, PDFHexString, PDFRawStream, PDFRef } from "pdf-lib";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import { promises as fs } from "fs";
@@ -6,6 +6,7 @@ import os from "os";
 import path from "path";
 import crypto from "crypto";
 import QRCode from "qrcode";
+import fontkit from "@pdf-lib/fontkit";
 
 const run = promisify(execFile);
 
@@ -224,6 +225,17 @@ async function loadLogo(): Promise<{ bytes: Uint8Array; png: boolean } | null> {
   }
 }
 
+/** Signature-style font for the CenterPark "Reviewed by" name (Great Vibes, SIL Open Font License). */
+async function embedScriptFont(doc: PDFDocument, fallback: PDFFont): Promise<PDFFont> {
+  try {
+    doc.registerFontkit(fontkit);
+    const bytes = await fs.readFile(path.join(process.cwd(), "assets", "fonts", "GreatVibes-Regular.ttf"));
+    return await doc.embedFont(bytes, { subset: true });
+  } catch {
+    return fallback;
+  }
+}
+
 const COMPANY_ADDRESS_DEFAULT = "302 Wingo Way, Suite 400|Mt. Pleasant, SC 29464|843-800-5311";
 
 /** Review parties and the comment color each one is asked to use. */
@@ -240,10 +252,11 @@ async function drawDefaultCover(d: CoverData) {
   const page = doc.addPage([612, 792]);
   const reg = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const script = await embedScriptFont(doc, bold);
   const ink = rgb(0.1, 0.11, 0.13);
   const grey = rgb(0.42, 0.45, 0.5);
   const hair = rgb(0.82, 0.84, 0.87);
-  const blue = PARTIES[0].color;
+  const blue = ink; // the form itself stays black; only the CenterPark stamp is blue
   const red = PARTIES[1].color;
   const W = 612, M = 36, CW = W - 2 * M;
   const text = (t: string, x: number, y: number, size: number, font = reg, color = ink) =>
@@ -257,7 +270,7 @@ async function drawDefaultCover(d: CoverData) {
     return s + "...";
   };
 
-  // Header: logo left, address right, blue rule.
+  // Header: logo left, address right, black rule.
   const logo = await loadLogo();
   if (logo) {
     const img = logo.png ? await doc.embedPng(logo.bytes) : await doc.embedJpg(logo.bytes);
@@ -285,7 +298,9 @@ async function drawDefaultCover(d: CoverData) {
     const qr = await doc.embedPng(await QRCode.toBuffer(d.qrUrl, { type: "png", margin: 0, width: 360, errorCorrectionLevel: "M" }));
     const q = 58;
     page.drawImage(qr, { x: W - M - q, y: y - 36, width: q, height: q });
-    text("SCAN FOR LATEST REV", W - M - q + (q - bold.widthOfTextAtSize("SCAN FOR LATEST REV", 4.6)) / 2, y - 43, 4.6, bold, grey);
+    const cap = (t: string, yy: number, f = bold) => right(t, W - M, yy, 4.6, f, grey);
+    cap("SCAN FOR LATEST REV", y - 43);
+    cap("CENTERPARK INTERNAL USE ONLY", y - 49, reg);
     sx = W - M - q - 12;
   }
   right("STATUS", sx, y + 8, 7.5, bold, grey);
@@ -317,9 +332,7 @@ async function drawDefaultCover(d: CoverData) {
   const gridTop = y;
   cells.forEach(([label, value, sub], i) => {
     const cx = M + (i % 3) * colW, cy = gridTop - Math.floor(i / 3) * rowH;
-    const highlight = label === "CENTERPARK COST CODE" || label === "PURCHASING AGENT";
-    if (highlight) page.drawRectangle({ x: cx, y: cy - rowH, width: colW, height: rowH, color: PARTIES[0].tint });
-    text(label, cx + 6, cy - 10, 6.5, bold, highlight ? blue : grey);
+    text(label, cx + 6, cy - 10, 6.5, bold, grey);
     text(fit(value || "-", bold, 9.5, colW - 12), cx + 6, cy - 22, 9.5, bold);
     if (sub) text(fit(sub, reg, 7, colW - 12), cx + 6, cy - 30.5, 7, reg, grey);
   });
@@ -346,6 +359,7 @@ async function drawDefaultCover(d: CoverData) {
 
   // Items included table, filling the space above the stamps.
   const stampTop = 238;
+  const links: CoverLink[] = [];
   text("ITEMS INCLUDED", M, y, 7.5, bold, blue);
   right(`${d.pageCount} page${d.pageCount === 1 ? "" : "s"} plus this cover`, W - M, y, 7.5, reg, grey);
   y -= 6;
@@ -359,9 +373,10 @@ async function drawDefaultCover(d: CoverData) {
   const shownItems = items.length > rowsFit ? items.slice(0, rowsFit - 1) : items;
   shownItems.forEach((c, i) => {
     y -= 13;
+    links.push({ index: i, rect: [M, y, W - M, y + 13] });
     text(String(i + 1), M + 6, y + 3.5, 8.5, reg, grey);
     text(fit(c.name, reg, 8.5, CW - 110), M + 34, y + 3.5, 8.5);
-    right(c.pages, W - M - 6, y + 3.5, 8.5);
+    right(c.pages ? `pp. ${c.pages}` : "", W - M - 6, y + 3.5, 8.5);
     page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 0.4, color: hair });
   });
   if (shownItems.length < items.length) {
@@ -382,12 +397,6 @@ async function drawDefaultCover(d: CoverData) {
     if (i === 0) {
       const cert = "CenterPark Group has completed the form above and provided supporting documentation for the products listed. All information is believed to be in accordance with the contract documents.";
       for (const l of wrap(cert, reg, 6.3, sw - 14)) { text(l, x + 7, ly, 6.3, reg, ink); ly -= 8; }
-      ly -= 10;
-      for (const who of ["PURCHASING REVIEWER", "CONSTRUCTION REVIEWER"]) {
-        page.drawLine({ start: { x: x + 7, y: ly }, end: { x: x + sw - 7, y: ly }, thickness: 0.5, color: p.color });
-        text(who, x + 7, ly - 8, 5.8, bold, p.color);
-        ly -= 28;
-      }
     } else {
       for (const opt of ["No exceptions taken", "Make corrections noted", "Revise and resubmit", "Rejected"]) {
         page.drawRectangle({ x: x + 7, y: ly - 1, width: 7, height: 7, borderColor: p.color, borderWidth: 0.7 });
@@ -396,27 +405,68 @@ async function drawDefaultCover(d: CoverData) {
       }
     }
     // Signature and date lines at the bottom of every stamp.
-    if (i > 0) {
-      page.drawLine({ start: { x: x + 7, y: sy + 26 }, end: { x: x + sw - 7, y: sy + 26 }, thickness: 0.5, color: p.color });
-      text("REVIEWED BY", x + 7, sy + 18, 5.8, bold, p.color);
-    }
+    page.drawLine({ start: { x: x + 7, y: sy + 26 }, end: { x: x + sw - 7, y: sy + 26 }, thickness: 0.5, color: p.color });
+    text("REVIEWED BY", x + 7, sy + 18, 5.8, bold, p.color);
     text("DATE", x + 7, sy + 6, 5.8, bold, p.color);
     page.drawLine({ start: { x: x + 30, y: sy + 6 }, end: { x: x + sw - 7, y: sy + 6 }, thickness: 0.5, color: p.color });
+    // CenterPark signs its own stamp: the person who built the package, on the day it was built.
+    if (i === 0) {
+      const who = safe(d.preparedBy);
+      if (who) {
+        let size = 15;
+        while (size > 8 && script.widthOfTextAtSize(who, size) > sw - 18) size -= 0.5;
+        page.drawText(who, { x: x + 10, y: sy + 29, size, font: script, color: p.color });
+      }
+      text(d.date, x + 33, sy + 8, 7.5, reg, p.color);
+    }
   });
 
   // Footer.
   page.drawLine({ start: { x: M, y: 32 }, end: { x: W - M, y: 32 }, thickness: 0.5, color: hair });
   text([d.submittalNumber, `Rev ${d.revision}`, d.packageCode, d.projectName].filter(Boolean).join("  |  "), M, 22, 7, reg, grey);
   right(`${d.companyName || "CenterPark Group"}  |  Submittal cover`, W - M, 22, 7, reg, grey);
-  return doc;
+  return { doc, links };
 }
 
-export async function buildCover(d: CoverData, template?: { pdf: Uint8Array; fieldMap: Record<string, string> }) {
-  if (template && Object.keys(template.fieldMap).length) return fillTemplate(template.pdf, template.fieldMap, d);
+/** Clickable area of one "Items included" row on the cover, in cover-page coordinates. */
+export type CoverLink = { index: number; rect: [number, number, number, number] };
+
+export async function buildCover(d: CoverData, template?: { pdf: Uint8Array; fieldMap: Record<string, string> }): Promise<{ doc: PDFDocument; links: CoverLink[] }> {
+  if (template && Object.keys(template.fieldMap).length) return { doc: await fillTemplate(template.pdf, template.fieldMap, d), links: [] };
   return drawDefaultCover(d);
 }
 
 /** Draws a red flag with "REV n" in the visual top-right corner of a page, allowing for page rotation. */
+/** Makes rectangles on a page jump to other pages of the same document. */
+export function addPageLinks(doc: PDFDocument, page: PDFPage, links: { rect: [number, number, number, number]; target: PDFPage }[]) {
+  if (!links.length) return;
+  const annots = links.map(({ rect, target }) =>
+    doc.context.register(
+      doc.context.obj({ Type: "Annot", Subtype: "Link", Rect: rect, Border: [0, 0, 0], Dest: [target.ref, "Fit"] }),
+    ),
+  );
+  const existing = page.node.lookupMaybe(PDFName.of("Annots"), PDFArray);
+  if (existing) annots.forEach((a) => existing.push(a));
+  else page.node.set(PDFName.of("Annots"), doc.context.obj(annots));
+}
+
+/** Writes a flat bookmark list (the PDF outline) that opens with the document. */
+export function addBookmarks(doc: PDFDocument, items: { title: string; target: PDFPage }[]) {
+  if (!items.length) return;
+  const ctx = doc.context;
+  const outlineRef = ctx.nextRef();
+  const refs = items.map(() => ctx.nextRef());
+  items.forEach((it, i) => {
+    const entry: Record<string, unknown> = { Title: PDFHexString.fromText(it.title), Parent: outlineRef, Dest: [it.target.ref, "Fit"] };
+    if (i > 0) entry.Prev = refs[i - 1];
+    if (i < items.length - 1) entry.Next = refs[i + 1];
+    ctx.assign(refs[i], ctx.obj(entry as never));
+  });
+  ctx.assign(outlineRef, ctx.obj({ Type: "Outlines", First: refs[0], Last: refs[refs.length - 1], Count: items.length }));
+  doc.catalog.set(PDFName.of("Outlines"), outlineRef);
+  doc.catalog.set(PDFName.of("PageMode"), PDFName.of("UseOutlines"));
+}
+
 export function drawRevisionFlag(page: PDFPage, font: PDFFont, revision: number) {
   const { width: w, height: h } = page.getSize();
   const rot = ((page.getRotation().angle % 360) + 360) % 360;

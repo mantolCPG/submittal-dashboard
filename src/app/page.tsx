@@ -7,6 +7,7 @@ import { ProjectTable, type ProjectRow } from "@/components/ProjectTable";
 
 export default async function Home() {
   const user = await requireUser();
+  const canCreate = user.isCompanyAdmin || user.role === "PROJECT_ADMIN";
   const projects = await prisma.project.findMany({
     where: user.isCompanyAdmin ? {} : { members: { some: { userId: user.id } } },
     orderBy: { createdAt: "desc" },
@@ -49,7 +50,7 @@ export default async function Home() {
           <input name="q" className="input w-64" placeholder="Find a package by ID..." />
         </form>
         <ScanButton />
-        {user.isCompanyAdmin && (
+        {canCreate && (
           <details className="group relative">
             <summary className="btn-primary cursor-pointer list-none px-4 py-2">+ New project</summary>
             <div className="card absolute right-0 z-20 mt-2 w-80 p-4">
@@ -68,9 +69,9 @@ export default async function Home() {
         </div>
       </div>
 
-      {(projects.length > 0 || user.isCompanyAdmin) && <ProjectTable rows={rows} markets={MARKETS} />}
+      {(projects.length > 0 || canCreate) && <ProjectTable rows={rows} markets={MARKETS} />}
 
-      {projects.length === 0 && !user.isCompanyAdmin && (
+      {projects.length === 0 && !canCreate && (
         <div className="card p-10 text-center text-slate-500">You have not been added to a project yet. Ask a project admin to invite you.</div>
       )}
     </div>

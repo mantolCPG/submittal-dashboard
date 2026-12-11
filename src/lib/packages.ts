@@ -1,7 +1,7 @@
 import type { Package, Project, RequiredSubmittal, User } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getFile, putFile } from "@/lib/storage";
-import { toPdf, extractPageTexts, pageContentHash, buildCover, drawRevisionFlag, drawFooter, sha256, PDFDocument, StandardFonts, type CoverData } from "@/lib/pdf";
+import { toPdf, extractPageTexts, pageContentHash, buildCover, addPageLinks, addBookmarks, drawRevisionFlag, drawFooter, sha256, PDFDocument, StandardFonts, type CoverData } from "@/lib/pdf";
 import { comparePages, narrativeSummary, type PriorPage } from "@/lib/revisions";
 import { loadManagerResolver } from "@/lib/forma";
 
@@ -88,17 +88,27 @@ export async function renderFinal(packageId: string) {
   const contents: CoverData["contents"] = [];
   for (const f of pkg.files) {
     const ps = pkg.pages.filter((p) => p.sourceFile === f.fileName).map((p) => p.pageNumber);
-    if (ps.length) contents.push({ name: f.fileName, pages: ps.length > 1 ? `${ps[0]}-${ps[ps.length - 1]}` : `${ps[0]}` });
+    if (ps.length) contents.push({ name: f.fileName.replace(/\.[A-Za-z0-9]{2,5}$/, ""), pages: ps.length > 1 ? `${ps[0]}-${ps[ps.length - 1]}` : `${ps[0]}` });
   }
 
   const data = await coverData(pkg, pkg.submittal, project, pkg.createdBy, contents);
   const tpl = project.coverTemplate;
-  const cover = await buildCover(data, tpl ? { pdf: new Uint8Array(await getFile(tpl.fileKey)), fieldMap: tpl.fieldMap as Record<string, string> } : undefined);
+  const { doc: cover, links } = await buildCover(data, tpl ? { pdf: new Uint8Array(await getFile(tpl.fileKey)), fieldMap: tpl.fieldMap as Record<string, string> } : undefined);
 
   const out = await PDFDocument.create();
   for (const p of await out.copyPages(cover, cover.getPageIndices())) out.addPage(p);
+  const coverPages = out.getPageCount();
   const body = await PDFDocument.load(await getFile(pkg.bodyFileKey), { ignoreEncryption: true });
   for (const p of await out.copyPages(body, body.getPageIndices())) out.addPage(p);
+
+  // Contents rows on the cover jump to each document, and bookmarks mirror the contents list.
+  const pages = out.getPages();
+  const startOf = (c: CoverData["contents"][number]) => pages[coverPages + Number(c.pages.split("-")[0]) - 1];
+  addPageLinks(out, pages[0], links.filter((l) => contents[l.index] && startOf(contents[l.index])).map((l) => ({ rect: l.rect, target: startOf(contents[l.index]) })));
+  addBookmarks(out, [
+    { title: `Cover - ${data.submittalNumber} Rev ${pkg.revision}`, target: pages[0] },
+    ...contents.filter((c) => startOf(c)).map((c, i) => ({ title: `${i + 1}. ${c.name} (pp. ${c.pages})`, target: startOf(c) })),
+  ]);
   out.setTitle(`${data.submittalNumber} Rev ${pkg.revision} - ${pkg.submittal.title}`);
   const bytes = await out.save();
 

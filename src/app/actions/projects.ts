@@ -3,13 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { requireCompanyAdmin, requireProject } from "@/lib/session";
+import { requireCompanyAdmin, requireProject, requireProjectCreator } from "@/lib/session";
 import { parseDate } from "@/lib/sheets";
+import { projectRoleFor } from "@/lib/roles";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 
 export async function createProject(fd: FormData) {
-  const user = await requireCompanyAdmin();
+  const user = await requireProjectCreator();
   const name = str(fd, "name");
   if (!name) return;
   const project = await prisma.project.create({
@@ -53,10 +54,12 @@ export async function inviteMember(projectId: string, fd: FormData) {
     .split(/[\s,;]+/)
     .map((e) => e.toLowerCase())
     .filter((e) => e.includes("@"));
-  const role = str(fd, "role") === "ADMIN" ? "ADMIN" : "MEMBER";
+  const chosen = str(fd, "role");
   for (const email of emails) {
     // The user row is created now; they get access the first time they sign in with this M365 email.
     const user = await prisma.user.upsert({ where: { email }, update: {}, create: { email } });
+    // "Default" follows the person's company role: admins run the project, members build packages.
+    const role = chosen === "ADMIN" || chosen === "MEMBER" ? chosen : projectRoleFor(user.role);
     await prisma.projectMember.upsert({
       where: { projectId_userId: { projectId, userId: user.id } },
       update: { role },

@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { Readable } from "stream";
 
 export type Row = Record<string, string>;
 
@@ -30,7 +31,6 @@ export async function readTable(
 ): Promise<{ rows: Row[]; matched: string[] }> {
   const wb = new ExcelJS.Workbook();
   if (fileName.toLowerCase().endsWith(".csv")) {
-    const { Readable } = await import("stream");
     await wb.csv.read(Readable.from(Buffer.from(data)));
   } else {
     await wb.xlsx.load(data);
