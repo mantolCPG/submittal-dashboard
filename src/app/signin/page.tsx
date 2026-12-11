@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { signIn, demoMode } from "@/auth";
 import { currentUser } from "@/lib/session";
+import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const n = (await searchParams).next ?? "/";
@@ -11,10 +12,12 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const dev = demoMode;
   return (
     <div className="mx-auto mt-20 max-w-sm card p-8">
-      <div className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-2xl" style={{ background: "linear-gradient(145deg, #2b95ff, #5e5ce6)", boxShadow: "0 10px 30px -10px rgb(10 132 255 / 0.7)" }}>
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /><path d="M10 14l2 2 4-4" /></svg>
+      <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-black" style={{ boxShadow: "inset 0 0 0 0.5px rgb(255 255 255 / 0.25)" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/house-white.png" alt="" className="h-8 w-8 object-contain" />
       </div>
-      <h1 className="text-center text-2xl font-semibold">Submittals</h1>
+      <h1 className="text-center text-2xl font-semibold">{APP_NAME}</h1>
+      <p className="text-center text-[12px] text-slate-500">{APP_TAGLINE}</p>
       <p className="mt-1 text-center text-sm text-slate-500">Sign in with your company Microsoft 365 account.</p>
       {entra && (
         <form

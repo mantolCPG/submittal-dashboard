@@ -45,7 +45,7 @@ export async function updateProject(projectId: string, fd: FormData) {
 export async function deleteProject(projectId: string) {
   await requireCompanyAdmin();
   await prisma.project.delete({ where: { id: projectId } });
-  redirect("/");
+  redirect("/submittals");
 }
 
 export async function inviteMember(projectId: string, fd: FormData) {

@@ -4,7 +4,10 @@ import { usePathname } from "next/navigation";
 
 export function NavLinks({ admin }: { admin: boolean }) {
   const path = usePathname();
-  const links = [{ href: "/", label: "Projects", active: path === "/" || path.startsWith("/projects") }];
+  const links = [
+    { href: "/", label: "Home", active: path === "/" },
+    { href: "/purchasing", label: "Purchasing", active: ["/purchasing", "/submittals", "/projects", "/find"].some((p) => path.startsWith(p)) },
+  ];
   if (admin) links.push({ href: "/admin/csi", label: "Company settings", active: path.startsWith("/admin") });
   return (
     <nav className="flex gap-1 rounded-full p-1" style={{ background: "rgb(255 255 255 / 0.05)" }}>
