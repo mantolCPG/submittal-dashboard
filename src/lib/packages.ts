@@ -95,8 +95,8 @@ export async function renderFinal(packageId: string) {
   const tpl = project.coverTemplate;
   const { doc: cover, links } = await buildCover(data, tpl ? { pdf: new Uint8Array(await getFile(tpl.fileKey)), fieldMap: tpl.fieldMap as Record<string, string> } : undefined);
 
-  const out = await PDFDocument.create();
-  for (const p of await out.copyPages(cover, cover.getPageIndices())) out.addPage(p);
+  // Build on the cover document itself so its fillable stamp fields survive the merge.
+  const out = cover;
   const coverPages = out.getPageCount();
   const body = await PDFDocument.load(await getFile(pkg.bodyFileKey), { ignoreEncryption: true });
   for (const p of await out.copyPages(body, body.getPageIndices())) out.addPage(p);

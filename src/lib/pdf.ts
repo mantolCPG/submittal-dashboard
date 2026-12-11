@@ -253,6 +253,7 @@ async function drawDefaultCover(d: CoverData) {
   const reg = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const script = await embedScriptFont(doc, bold);
+  const form = doc.getForm();
   const ink = rgb(0.1, 0.11, 0.13);
   const grey = rgb(0.42, 0.45, 0.5);
   const hair = rgb(0.82, 0.84, 0.87);
@@ -398,10 +399,18 @@ async function drawDefaultCover(d: CoverData) {
       const cert = "CenterPark Group has completed the form above and provided supporting documentation for the products listed. All information is believed to be in accordance with the contract documents.";
       for (const l of wrap(cert, reg, 6.3, sw - 14)) { text(l, x + 7, ly, 6.3, reg, ink); ly -= 8; }
     } else {
+      // Fillable: one choice per reviewer (a radio group, so picking one clears the others).
+      const group = form.createRadioGroup(`${p.name.toLowerCase()}.action`);
       for (const opt of ["No exceptions taken", "Make corrections noted", "Revise and resubmit", "Rejected"]) {
-        page.drawRectangle({ x: x + 7, y: ly - 1, width: 7, height: 7, borderColor: p.color, borderWidth: 0.7 });
+        group.addOptionToPage(opt, page, { x: x + 6.5, y: ly - 1.5, width: 8, height: 8, borderColor: p.color, borderWidth: 0.7, backgroundColor: p.tint, textColor: p.color });
         text(opt, x + 19, ly, 7, reg, ink);
         ly -= 12;
+      }
+      // Fillable reviewer name and date.
+      for (const [key, fy, fx] of [["reviewedBy", sy + 27, x + 7], ["date", sy + 7, x + 30]] as const) {
+        const f = form.createTextField(`${p.name.toLowerCase()}.${key}`);
+        f.addToPage(page, { x: fx, y: fy, width: x + sw - 7 - fx, height: 11, borderWidth: 0, backgroundColor: p.tint, textColor: p.color, font: reg });
+        f.setFontSize(8);
       }
     }
     // Signature and date lines at the bottom of every stamp.
