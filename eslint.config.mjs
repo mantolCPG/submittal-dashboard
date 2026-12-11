@@ -11,6 +11,8 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  // File downloads from /api routes are plain links on purpose.
+  { rules: { "@next/next/no-html-link-for-pages": "off" } },
   {
     ignores: [
       "node_modules/**",

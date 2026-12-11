@@ -1,0 +1,2067 @@
+[
+ {
+  "seq": 1,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "00 31 00",
+  "title": "Available Project Information",
+  "scope": "Geotech report, survey, ALTA, soils data"
+ },
+ {
+  "seq": 2,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "00 41 00",
+  "title": "Bid Form",
+  "scope": "Subcontractor and trade bid packages"
+ },
+ {
+  "seq": 3,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "00 52 00",
+  "title": "Agreement Forms",
+  "scope": "Owner-GC contract"
+ },
+ {
+  "seq": 4,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "00 72 00",
+  "title": "General Conditions",
+  "scope": "AIA A201 or equivalent"
+ },
+ {
+  "seq": 5,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "00 73 00",
+  "title": "Supplementary Conditions",
+  "scope": "Project-specific modifications"
+ },
+ {
+  "seq": 6,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 10 00",
+  "title": "Summary",
+  "scope": "Scope, phasing, building count"
+ },
+ {
+  "seq": 7,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 22 00",
+  "title": "Unit Prices",
+  "scope": "Rock excavation, undercut, extra fill"
+ },
+ {
+  "seq": 8,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 23 00",
+  "title": "Alternates",
+  "scope": "Upgrade packages, finish alternates"
+ },
+ {
+  "seq": 9,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 25 00",
+  "title": "Substitution Procedures",
+  "scope": "Product substitution requests"
+ },
+ {
+  "seq": 10,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 26 00",
+  "title": "Contract Modification Procedures",
+  "scope": "RFIs, change orders, ASIs"
+ },
+ {
+  "seq": 11,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 29 00",
+  "title": "Payment Procedures",
+  "scope": "Schedule of values, pay applications"
+ },
+ {
+  "seq": 12,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 31 00",
+  "title": "Project Management and Coordination",
+  "scope": "Preconstruction and coordination meetings"
+ },
+ {
+  "seq": 13,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 32 00",
+  "title": "Construction Progress Documentation",
+  "scope": "Schedules, daily logs, photos"
+ },
+ {
+  "seq": 14,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 33 00",
+  "title": "Submittal Procedures",
+  "scope": "Shop drawings, product data, samples"
+ },
+ {
+  "seq": 15,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 41 00",
+  "title": "Regulatory Requirements",
+  "scope": "Code compliance, permits"
+ },
+ {
+  "seq": 16,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 45 00",
+  "title": "Quality Control",
+  "scope": "Inspections, mockups"
+ },
+ {
+  "seq": 17,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 45 23",
+  "title": "Testing and Inspecting Services",
+  "scope": "Concrete, soils, special inspections"
+ },
+ {
+  "seq": 18,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 50 00",
+  "title": "Temporary Facilities and Controls",
+  "scope": "Temp power, water, fencing, trailers"
+ },
+ {
+  "seq": 19,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 57 13",
+  "title": "Temporary Erosion and Sediment Control",
+  "scope": "SWPPP, silt fence, inlet protection"
+ },
+ {
+  "seq": 20,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 60 00",
+  "title": "Product Requirements",
+  "scope": "Material and equipment standards"
+ },
+ {
+  "seq": 21,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 70 00",
+  "title": "Execution and Closeout Requirements",
+  "scope": "Cleaning, startup"
+ },
+ {
+  "seq": 22,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 74 19",
+  "title": "Construction Waste Management and Disposal",
+  "scope": "Dumpsters, recycling"
+ },
+ {
+  "seq": 23,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 77 00",
+  "title": "Closeout Procedures",
+  "scope": "Punch lists, certificates of occupancy"
+ },
+ {
+  "seq": 24,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 78 23",
+  "title": "Operation and Maintenance Data",
+  "scope": "Appliance and equipment manuals"
+ },
+ {
+  "seq": 25,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 78 36",
+  "title": "Warranties",
+  "scope": "Builder, manufacturer, and sub warranties"
+ },
+ {
+  "seq": 26,
+  "division": "00/01 Procurement and General Requirements",
+  "code": "01 78 39",
+  "title": "Project Record Documents",
+  "scope": "As-builts"
+ },
+ {
+  "seq": 27,
+  "division": "02 Existing Conditions",
+  "code": "02 21 00",
+  "title": "Surveys",
+  "scope": "Boundary, topographic, as-built"
+ },
+ {
+  "seq": 28,
+  "division": "02 Existing Conditions",
+  "code": "02 32 00",
+  "title": "Geotechnical Investigations",
+  "scope": "Soil borings, bearing capacity"
+ },
+ {
+  "seq": 29,
+  "division": "02 Existing Conditions",
+  "code": "02 41 00",
+  "title": "Demolition",
+  "scope": "Existing structures, slabs, utilities"
+ },
+ {
+  "seq": 30,
+  "division": "02 Existing Conditions",
+  "code": "02 41 13",
+  "title": "Selective Site Demolition",
+  "scope": "Pavement, curbs, fences removal"
+ },
+ {
+  "seq": 31,
+  "division": "03 Concrete",
+  "code": "03 11 00",
+  "title": "Concrete Forming",
+  "scope": "Cast-in-place concrete forms, metal/wood/plastic forms, form coatings, form ties."
+ },
+ {
+  "seq": 32,
+  "division": "03 Concrete",
+  "code": "03 15 00",
+  "title": "Concrete Accessories",
+  "scope": "Anchor bolts, embeds, joint fillers, waterstops"
+ },
+ {
+  "seq": 33,
+  "division": "03 Concrete",
+  "code": "03 21 00",
+  "title": "Reinforcement Bars",
+  "scope": "Rebar, chairs"
+ },
+ {
+  "seq": 34,
+  "division": "03 Concrete",
+  "code": "03 22 00",
+  "title": "Fabric and Grid Reinforcing",
+  "scope": "Welded Wire Mesh / Fabric"
+ },
+ {
+  "seq": 35,
+  "division": "03 Concrete",
+  "code": "03 24 00",
+  "title": "Fibrous Reinforcing",
+  "scope": "Fiber-reinforced slabs"
+ },
+ {
+  "seq": 36,
+  "division": "03 Concrete",
+  "code": "03 30 00",
+  "title": "Cast-in-Place Concrete",
+  "scope": "Foundations, slabs, stoops"
+ },
+ {
+  "seq": 37,
+  "division": "03 Concrete",
+  "code": "03 35 00",
+  "title": "Concrete Finishing",
+  "scope": "Trowel, broom finishes"
+ },
+ {
+  "seq": 38,
+  "division": "03 Concrete",
+  "code": "03 39 00",
+  "title": "Concrete Curing",
+  "scope": "Curing compounds"
+ },
+ {
+  "seq": 39,
+  "division": "03 Concrete",
+  "code": "03 40 00",
+  "title": "Precast Concrete",
+  "scope": "Sills, caps, lintels, beams, posts"
+ },
+ {
+  "seq": 40,
+  "division": "03 Concrete",
+  "code": "03 54 13",
+  "title": "Gypsum Cement Underlayment",
+  "scope": "Lightweight Concrete Topping / Underlayment"
+ },
+ {
+  "seq": 41,
+  "division": "04 Masonry",
+  "code": "04 05 13",
+  "title": "Masonry Mortaring",
+  "scope": "Brick and block mortar"
+ },
+ {
+  "seq": 42,
+  "division": "04 Masonry",
+  "code": "04 05 16",
+  "title": "Masonry Grouting",
+  "scope": "Grouted cells, reinforced block"
+ },
+ {
+  "seq": 43,
+  "division": "04 Masonry",
+  "code": "04 05 19",
+  "title": "Masonry Anchorage and Reinforcing",
+  "scope": "Ties, ladder reinforcement"
+ },
+ {
+  "seq": 44,
+  "division": "04 Masonry",
+  "code": "04 20 00",
+  "title": "Unit Masonry",
+  "scope": "Veneer and foundation walls"
+ },
+ {
+  "seq": 45,
+  "division": "04 Masonry",
+  "code": "04 21 13",
+  "title": "Brick Masonry",
+  "scope": "Brick veneer"
+ },
+ {
+  "seq": 46,
+  "division": "04 Masonry",
+  "code": "04 22 00",
+  "title": "Concrete Unit Masonry",
+  "scope": "CMU foundation or screen walls"
+ },
+ {
+  "seq": 47,
+  "division": "04 Masonry",
+  "code": "04 43 00",
+  "title": "Stone Masonry",
+  "scope": "Natural stone accents"
+ },
+ {
+  "seq": 48,
+  "division": "04 Masonry",
+  "code": "04 72 00",
+  "title": "Cast Stone Masonry",
+  "scope": "Sills, headers, column bases"
+ },
+ {
+  "seq": 49,
+  "division": "04 Masonry",
+  "code": "04 73 00",
+  "title": "Manufactured Masonry",
+  "scope": "Manufactured stone veneer at entries"
+ },
+ {
+  "seq": 50,
+  "division": "05 Metals",
+  "code": "05 05 19",
+  "title": "Post-Installed Concrete Anchors",
+  "scope": "Epoxy and wedge anchors"
+ },
+ {
+  "seq": 51,
+  "division": "05 Metals",
+  "code": "05 05 23",
+  "title": "Metal Fastenings",
+  "scope": "Bolts, connectors"
+ },
+ {
+  "seq": 52,
+  "division": "05 Metals",
+  "code": "05 12 00",
+  "title": "Structural Steel Framing",
+  "scope": "Garage headers, balcony and porch beams"
+ },
+ {
+  "seq": 53,
+  "division": "05 Metals",
+  "code": "05 40 00",
+  "title": "Cold-Formed Metal Framing",
+  "scope": "Non-load-bearing or select framing"
+ },
+ {
+  "seq": 54,
+  "division": "05 Metals",
+  "code": "05 50 00",
+  "title": "Metal Fabrications",
+  "scope": "Lintels, bollards, embeds, supports"
+ },
+ {
+  "seq": 55,
+  "division": "05 Metals",
+  "code": "05 51 00",
+  "title": "Metal Stairs",
+  "scope": "Exterior and egress stairs"
+ },
+ {
+  "seq": 56,
+  "division": "05 Metals",
+  "code": "05 52 00",
+  "title": "Metal Railings",
+  "scope": "Guards, handrails"
+ },
+ {
+  "seq": 57,
+  "division": "05 Metals",
+  "code": "05 70 00",
+  "title": "Decorative Metal",
+  "scope": "Ornamental balcony and Juliet railings"
+ },
+ {
+  "seq": 58,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 05 23",
+  "title": "Wood, Plastic, and Composite Fastenings",
+  "scope": "Nails, screws, hangers, hold-downs"
+ },
+ {
+  "seq": 59,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 10 00",
+  "title": "Rough Carpentry",
+  "scope": "Primary structural framing package"
+ },
+ {
+  "seq": 60,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 11 00",
+  "title": "Wood Framing",
+  "scope": "Studs, plates, headers, joists, rafters"
+ },
+ {
+  "seq": 61,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 12 00",
+  "title": "Structural Panels",
+  "scope": "Shear panels"
+ },
+ {
+  "seq": 62,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 15 00",
+  "title": "Wood Decking",
+  "scope": "Pressure-treated decks and porches"
+ },
+ {
+  "seq": 63,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 16 00",
+  "title": "Sheathing",
+  "scope": "Wall, roof, and floor sheathing"
+ },
+ {
+  "seq": 64,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 17 00",
+  "title": "Shop-Fabricated Structural Wood",
+  "scope": "Engineered wood components"
+ },
+ {
+  "seq": 65,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 17 33",
+  "title": "Wood I-Joists",
+  "scope": "Floor systems"
+ },
+ {
+  "seq": 66,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 17 53",
+  "title": "Shop-Fabricated Wood Trusses",
+  "scope": "Roof and floor trusses"
+ },
+ {
+  "seq": 67,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 18 00",
+  "title": "Glued-Laminated Construction",
+  "scope": "Glulam and LVL beams"
+ },
+ {
+  "seq": 68,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 20 00",
+  "title": "Finish Carpentry",
+  "scope": "Interior trim package"
+ },
+ {
+  "seq": 69,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 22 00",
+  "title": "Millwork",
+  "scope": "Base, casing, crown, shelving"
+ },
+ {
+  "seq": 70,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 40 00",
+  "title": "Architectural Woodwork",
+  "scope": "Built-ins, mantels"
+ },
+ {
+  "seq": 71,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 41 00",
+  "title": "Architectural Wood Casework",
+  "scope": "Kitchen and bath cabinetry (custom)"
+ },
+ {
+  "seq": 72,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 43 00",
+  "title": "Wood Stairs and Railings",
+  "scope": "Interior stairs, newels, balusters"
+ },
+ {
+  "seq": 73,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 46 00",
+  "title": "Wood Trim",
+  "scope": "Exterior trim, corner boards, fascia"
+ },
+ {
+  "seq": 74,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 63 00",
+  "title": "Plastic Railings",
+  "scope": "PVC railing systems"
+ },
+ {
+  "seq": 75,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 65 00",
+  "title": "Plastic Simulated Wood Trim",
+  "scope": "PVC exterior trim"
+ },
+ {
+  "seq": 76,
+  "division": "06 Wood, Plastics, and Composites",
+  "code": "06 80 00",
+  "title": "Composite Fabrications",
+  "scope": "Composite decking, railings, trim"
+ },
+ {
+  "seq": 77,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 11 00",
+  "title": "Dampproofing",
+  "scope": "Foundation walls"
+ },
+ {
+  "seq": 78,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 13 00",
+  "title": "Sheet Waterproofing",
+  "scope": "Below-grade, planters"
+ },
+ {
+  "seq": 79,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 14 00",
+  "title": "Fluid-Applied Waterproofing",
+  "scope": "Balconies, decks, stoops"
+ },
+ {
+  "seq": 80,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 19 00",
+  "title": "Water Repellents",
+  "scope": "Masonry sealers"
+ },
+ {
+  "seq": 81,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 21 00",
+  "title": "Thermal Insulation",
+  "scope": "Overall insulation package"
+ },
+ {
+  "seq": 82,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 21 13",
+  "title": "Board Insulation",
+  "scope": "Foundation, continuous exterior insulation"
+ },
+ {
+  "seq": 83,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 21 16",
+  "title": "Blanket Insulation",
+  "scope": "Batts in walls and floors; sound batts at demising walls"
+ },
+ {
+  "seq": 84,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 21 19",
+  "title": "Foamed-In-Place Insulation",
+  "scope": "Spray foam"
+ },
+ {
+  "seq": 85,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 21 26",
+  "title": "Blown Insulation",
+  "scope": "Attic insulation"
+ },
+ {
+  "seq": 86,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 25 00",
+  "title": "Weather Barriers",
+  "scope": "WRB over sheathing"
+ },
+ {
+  "seq": 87,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 26 00",
+  "title": "Vapor Retarders",
+  "scope": "Under-slab vapor barrier"
+ },
+ {
+  "seq": 88,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 27 00",
+  "title": "Air Barriers",
+  "scope": "Air sealing, fluid-applied air barriers"
+ },
+ {
+  "seq": 89,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 31 13",
+  "title": "Asphalt Shingles",
+  "scope": "Primary roofing"
+ },
+ {
+  "seq": 90,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 41 13",
+  "title": "Metal Roof Panels",
+  "scope": "Standing seam accents"
+ },
+ {
+  "seq": 91,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 46 00",
+  "title": "Siding",
+  "scope": "Cladding package"
+ },
+ {
+  "seq": 92,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 46 23",
+  "title": "Wood Siding",
+  "scope": "Wood lap and board-and-batten"
+ },
+ {
+  "seq": 93,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 46 33",
+  "title": "Plastic Siding",
+  "scope": "Vinyl siding"
+ },
+ {
+  "seq": 94,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 46 46",
+  "title": "Mineral-Fiber Cement Siding",
+  "scope": "Fiber cement (HardiePlank-type)"
+ },
+ {
+  "seq": 95,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 54 00",
+  "title": "Thermoplastic Membrane Roofing",
+  "scope": "TPO and PVC low-slope roofs"
+ },
+ {
+  "seq": 96,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 62 00",
+  "title": "Sheet Metal Flashing and Trim",
+  "scope": "Drip edge, step and wall flashing"
+ },
+ {
+  "seq": 97,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 65 00",
+  "title": "Flexible Flashing",
+  "scope": "Window, door, and deck flashing tape"
+ },
+ {
+  "seq": 98,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 71 00",
+  "title": "Roof Specialties",
+  "scope": "Gutters and downspouts"
+ },
+ {
+  "seq": 99,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 71 23",
+  "title": "Manufactured Gutters and Downspouts",
+  "scope": "Aluminum gutters"
+ },
+ {
+  "seq": 100,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 72 00",
+  "title": "Roof Accessories",
+  "scope": "Vents, curbs"
+ },
+ {
+  "seq": 101,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 84 00",
+  "title": "Firestopping",
+  "scope": "Rated penetrations and joints"
+ },
+ {
+  "seq": 102,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 84 13",
+  "title": "Penetration Firestopping",
+  "scope": "Plumbing, electrical, mechanical through rated walls"
+ },
+ {
+  "seq": 103,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 84 43",
+  "title": "Joint Firestopping",
+  "scope": "Floor-to-wall and head-of-wall joints"
+ },
+ {
+  "seq": 104,
+  "division": "07 Thermal and Moisture Protection",
+  "code": "07 92 00",
+  "title": "Joint Sealants",
+  "scope": "Exterior and interior caulking"
+ },
+ {
+  "seq": 105,
+  "division": "08 Openings",
+  "code": "08 11 13",
+  "title": "Hollow Metal Doors and Frames",
+  "scope": "Garage-to-house and rated doors"
+ },
+ {
+  "seq": 106,
+  "division": "08 Openings",
+  "code": "08 14 00",
+  "title": "Wood Doors",
+  "scope": "Interior doors"
+ },
+ {
+  "seq": 107,
+  "division": "08 Openings",
+  "code": "08 14 16",
+  "title": "Flush Wood Doors",
+  "scope": "Interior flush doors"
+ },
+ {
+  "seq": 108,
+  "division": "08 Openings",
+  "code": "08 16 13",
+  "title": "Fiberglass Doors",
+  "scope": "Exterior entry doors"
+ },
+ {
+  "seq": 109,
+  "division": "08 Openings",
+  "code": "08 31 00",
+  "title": "Access Doors and Panels",
+  "scope": "Attic, plumbing, and mechanical access"
+ },
+ {
+  "seq": 110,
+  "division": "08 Openings",
+  "code": "08 32 00",
+  "title": "Sliding Glass Doors",
+  "scope": "Patio doors"
+ },
+ {
+  "seq": 111,
+  "division": "08 Openings",
+  "code": "08 36 13",
+  "title": "Sectional Doors",
+  "scope": "Garage doors"
+ },
+ {
+  "seq": 112,
+  "division": "08 Openings",
+  "code": "08 53 13",
+  "title": "Vinyl Windows",
+  "scope": "Typical window package"
+ },
+ {
+  "seq": 113,
+  "division": "08 Openings",
+  "code": "08 54 13",
+  "title": "Fiberglass Windows",
+  "scope": "Premium window option"
+ },
+ {
+  "seq": 114,
+  "division": "08 Openings",
+  "code": "08 71 00",
+  "title": "Door Hardware",
+  "scope": "Locksets, hinges, deadbolts"
+ },
+ {
+  "seq": 115,
+  "division": "08 Openings",
+  "code": "08 75 00",
+  "title": "Window Hardware",
+  "scope": "Locks, balances"
+ },
+ {
+  "seq": 116,
+  "division": "08 Openings",
+  "code": "08 81 00",
+  "title": "Glass Glazing",
+  "scope": "Tempered and insulated glass"
+ },
+ {
+  "seq": 117,
+  "division": "08 Openings",
+  "code": "08 83 00",
+  "title": "Mirrors",
+  "scope": "Bathroom mirrors"
+ },
+ {
+  "seq": 118,
+  "division": "08 Openings",
+  "code": "08 90 00",
+  "title": "Louvers and Vents",
+  "scope": "Foundation and gable vents"
+ },
+ {
+  "seq": 119,
+  "division": "09 Finishes",
+  "code": "09 05 61",
+  "title": "Common Work Results for Flooring Preparation",
+  "scope": "Moisture and slab prep"
+ },
+ {
+  "seq": 120,
+  "division": "09 Finishes",
+  "code": "09 21 16",
+  "title": "Gypsum Board Assemblies",
+  "scope": "Drywall; 1- and 2-hour rated party walls"
+ },
+ {
+  "seq": 121,
+  "division": "09 Finishes",
+  "code": "09 22 16",
+  "title": "Non-Structural Metal Framing",
+  "scope": "Soffits, chases"
+ },
+ {
+  "seq": 122,
+  "division": "09 Finishes",
+  "code": "09 24 23",
+  "title": "Cement Stucco",
+  "scope": "Stucco accents"
+ },
+ {
+  "seq": 123,
+  "division": "09 Finishes",
+  "code": "09 28 13",
+  "title": "Cementitious Backing Boards",
+  "scope": "Tile backer at tubs and showers"
+ },
+ {
+  "seq": 124,
+  "division": "09 Finishes",
+  "code": "09 29 00",
+  "title": "Gypsum Board",
+  "scope": "Finishing levels, texture"
+ },
+ {
+  "seq": 125,
+  "division": "09 Finishes",
+  "code": "09 30 13",
+  "title": "Ceramic Tiling",
+  "scope": "Baths, kitchens, backsplashes"
+ },
+ {
+  "seq": 126,
+  "division": "09 Finishes",
+  "code": "09 51 00",
+  "title": "Acoustical Ceilings",
+  "scope": "Rare; mechanical or utility rooms"
+ },
+ {
+  "seq": 127,
+  "division": "09 Finishes",
+  "code": "09 62 19",
+  "title": "Laminate Flooring",
+  "scope": "Laminate floors"
+ },
+ {
+  "seq": 128,
+  "division": "09 Finishes",
+  "code": "09 64 00",
+  "title": "Wood Flooring",
+  "scope": "Hardwood and engineered wood"
+ },
+ {
+  "seq": 129,
+  "division": "09 Finishes",
+  "code": "09 65 13",
+  "title": "Resilient Base and Accessories",
+  "scope": "Vinyl base"
+ },
+ {
+  "seq": 130,
+  "division": "09 Finishes",
+  "code": "09 65 19",
+  "title": "Resilient Tile Flooring",
+  "scope": "LVP and LVT"
+ },
+ {
+  "seq": 131,
+  "division": "09 Finishes",
+  "code": "09 68 00",
+  "title": "Carpeting",
+  "scope": "Bedrooms, stairs"
+ },
+ {
+  "seq": 132,
+  "division": "09 Finishes",
+  "code": "09 72 00",
+  "title": "Wall Coverings",
+  "scope": "Wallpaper and accent finishes"
+ },
+ {
+  "seq": 133,
+  "division": "09 Finishes",
+  "code": "09 91 13",
+  "title": "Exterior Painting",
+  "scope": "Siding, trim, doors"
+ },
+ {
+  "seq": 134,
+  "division": "09 Finishes",
+  "code": "09 91 23",
+  "title": "Interior Painting",
+  "scope": "Walls, ceilings, trim"
+ },
+ {
+  "seq": 135,
+  "division": "09 Finishes",
+  "code": "09 93 00",
+  "title": "Staining and Transparent Finishing",
+  "scope": "Stained rails, doors"
+ },
+ {
+  "seq": 136,
+  "division": "09 Finishes",
+  "code": "09 96 00",
+  "title": "High-Performance Coatings",
+  "scope": "Garage floor coatings"
+ },
+ {
+  "seq": 137,
+  "division": "10 Specialties",
+  "code": "10 14 00",
+  "title": "Signage",
+  "scope": "Unit numbers, building and address signs"
+ },
+ {
+  "seq": 138,
+  "division": "10 Specialties",
+  "code": "10 28 13",
+  "title": "Toilet Accessories",
+  "scope": "Towel bars, paper holders"
+ },
+ {
+  "seq": 139,
+  "division": "10 Specialties",
+  "code": "10 28 16",
+  "title": "Bath Accessories",
+  "scope": "Shower rods, grab bars"
+ },
+ {
+  "seq": 140,
+  "division": "10 Specialties",
+  "code": "10 31 00",
+  "title": "Manufactured Fireplaces",
+  "scope": "Gas fireplaces"
+ },
+ {
+  "seq": 141,
+  "division": "10 Specialties",
+  "code": "10 44 16",
+  "title": "Fire Extinguishers",
+  "scope": "Garage and common areas"
+ },
+ {
+  "seq": 142,
+  "division": "10 Specialties",
+  "code": "10 55 23",
+  "title": "Mail Boxes",
+  "scope": "Cluster box units (CBUs)"
+ },
+ {
+  "seq": 143,
+  "division": "10 Specialties",
+  "code": "10 57 23",
+  "title": "Closet and Utility Shelving",
+  "scope": "Wire and melamine shelving"
+ },
+ {
+  "seq": 144,
+  "division": "10 Specialties",
+  "code": "10 73 00",
+  "title": "Protective Covers",
+  "scope": "Entry canopies, awnings"
+ },
+ {
+  "seq": 145,
+  "division": "11 Equipment",
+  "code": "11 31 00",
+  "title": "Residential Appliances",
+  "scope": "Kitchen and laundry appliance package"
+ },
+ {
+  "seq": 146,
+  "division": "11 Equipment",
+  "code": "11 33 00",
+  "title": "Retractable Stairs",
+  "scope": "Attic access stairs"
+ },
+ {
+  "seq": 147,
+  "division": "12 Furnishings",
+  "code": "12 21 00",
+  "title": "Window Blinds",
+  "scope": "Blinds package"
+ },
+ {
+  "seq": 148,
+  "division": "12 Furnishings",
+  "code": "12 32 00",
+  "title": "Manufactured Wood Casework",
+  "scope": "Stock and semi-custom cabinets"
+ },
+ {
+  "seq": 149,
+  "division": "12 Furnishings",
+  "code": "12 36 00",
+  "title": "Countertops",
+  "scope": "Kitchen and bath tops"
+ },
+ {
+  "seq": 150,
+  "division": "12 Furnishings",
+  "code": "12 36 23",
+  "title": "Plastic Countertops",
+  "scope": "Laminate"
+ },
+ {
+  "seq": 151,
+  "division": "12 Furnishings",
+  "code": "12 36 61",
+  "title": "Simulated Stone Countertops",
+  "scope": "Quartz and solid surface"
+ },
+ {
+  "seq": 152,
+  "division": "12 Furnishings",
+  "code": "12 36 40",
+  "title": "Stone Countertops",
+  "scope": "Granite"
+ },
+ {
+  "seq": 153,
+  "division": "13/14 Special Construction and Conveying",
+  "code": "13 11 00",
+  "title": "Swimming Pools",
+  "scope": "Community amenity pool, if included"
+ },
+ {
+  "seq": 154,
+  "division": "13/14 Special Construction and Conveying",
+  "code": "13 34 23",
+  "title": "Fabricated Structures",
+  "scope": "Pavilions, gazebos, pergolas"
+ },
+ {
+  "seq": 155,
+  "division": "13/14 Special Construction and Conveying",
+  "code": "14 20 00",
+  "title": "Elevators",
+  "scope": "Residential Elevators"
+ },
+ {
+  "seq": 156,
+  "division": "21 Fire Suppression",
+  "code": "21 05 00",
+  "title": "Common Work Results for Fire Suppression",
+  "scope": "Basic requirements"
+ },
+ {
+  "seq": 157,
+  "division": "21 Fire Suppression",
+  "code": "21 11 16",
+  "title": "Facility Fire Hydrants",
+  "scope": "Private on-site hydrants"
+ },
+ {
+  "seq": 158,
+  "division": "21 Fire Suppression",
+  "code": "21 11 19",
+  "title": "Fire-Department Connections",
+  "scope": "FDC"
+ },
+ {
+  "seq": 159,
+  "division": "21 Fire Suppression",
+  "code": "21 13 00",
+  "title": "Fire-Suppression Sprinkler Systems",
+  "scope": "NFPA 13R/13D residential sprinklers"
+ },
+ {
+  "seq": 160,
+  "division": "21 Fire Suppression",
+  "code": "21 13 13",
+  "title": "Wet-Pipe Sprinkler Systems",
+  "scope": "Typical townhome system"
+ },
+ {
+  "seq": 161,
+  "division": "21 Fire Suppression",
+  "code": "21 30 00",
+  "title": "Fire Pumps",
+  "scope": "Only if water pressure requires"
+ },
+ {
+  "seq": 162,
+  "division": "22 Plumbing",
+  "code": "22 05 00",
+  "title": "Common Work Results for Plumbing",
+  "scope": "Basic requirements"
+ },
+ {
+  "seq": 163,
+  "division": "22 Plumbing",
+  "code": "22 05 29",
+  "title": "Hangers and Supports for Plumbing",
+  "scope": "Pipe supports"
+ },
+ {
+  "seq": 164,
+  "division": "22 Plumbing",
+  "code": "22 07 19",
+  "title": "Plumbing Piping Insulation",
+  "scope": "Hot water and exposed lines"
+ },
+ {
+  "seq": 165,
+  "division": "22 Plumbing",
+  "code": "22 11 16",
+  "title": "Domestic Water Piping",
+  "scope": "PEX and copper supply"
+ },
+ {
+  "seq": 166,
+  "division": "22 Plumbing",
+  "code": "22 11 19",
+  "title": "Domestic Water Piping Specialties",
+  "scope": "Backflow preventers, PRVs, valves"
+ },
+ {
+  "seq": 167,
+  "division": "22 Plumbing",
+  "code": "22 13 16",
+  "title": "Sanitary Waste and Vent Piping",
+  "scope": "DWV"
+ },
+ {
+  "seq": 168,
+  "division": "22 Plumbing",
+  "code": "22 13 19",
+  "title": "Sanitary Waste Piping Specialties",
+  "scope": "Cleanouts, floor drains"
+ },
+ {
+  "seq": 169,
+  "division": "22 Plumbing",
+  "code": "22 14 13",
+  "title": "Facility Storm Drainage Piping",
+  "scope": "Roof drain and downspout tie-ins"
+ },
+ {
+  "seq": 170,
+  "division": "22 Plumbing",
+  "code": "22 33 30",
+  "title": "Residential, Electric Domestic Water Heaters",
+  "scope": "Electric tank or heat pump water heaters"
+ },
+ {
+  "seq": 171,
+  "division": "22 Plumbing",
+  "code": "22 34 30",
+  "title": "Residential, Gas Domestic Water Heaters",
+  "scope": "Gas tank or tankless"
+ },
+ {
+  "seq": 172,
+  "division": "22 Plumbing",
+  "code": "22 41 13",
+  "title": "Residential Water Closets, Urinals, and Bidets",
+  "scope": "Toilets"
+ },
+ {
+  "seq": 173,
+  "division": "22 Plumbing",
+  "code": "22 41 16",
+  "title": "Residential Lavatories and Sinks",
+  "scope": "Vanities, kitchen sinks"
+ },
+ {
+  "seq": 174,
+  "division": "22 Plumbing",
+  "code": "22 41 19",
+  "title": "Residential Bathtubs",
+  "scope": "Tubs"
+ },
+ {
+  "seq": 175,
+  "division": "22 Plumbing",
+  "code": "22 41 23",
+  "title": "Residential Shower Receptors and Basins",
+  "scope": "Showers"
+ },
+ {
+  "seq": 176,
+  "division": "23 HVAC",
+  "code": "23 05 00",
+  "title": "Common Work Results for HVAC",
+  "scope": "Basic requirements"
+ },
+ {
+  "seq": 177,
+  "division": "23 HVAC",
+  "code": "23 07 13",
+  "title": "Duct Insulation",
+  "scope": "Supply and return ducts"
+ },
+ {
+  "seq": 178,
+  "division": "23 HVAC",
+  "code": "23 07 19",
+  "title": "HVAC Piping Insulation",
+  "scope": "Refrigerant lines"
+ },
+ {
+  "seq": 179,
+  "division": "23 HVAC",
+  "code": "23 09 23",
+  "title": "Direct-Digital Control System for HVAC",
+  "scope": "Thermostats"
+ },
+ {
+  "seq": 180,
+  "division": "23 HVAC",
+  "code": "23 11 23",
+  "title": "Facility Natural-Gas Piping",
+  "scope": "Interior gas piping"
+ },
+ {
+  "seq": 181,
+  "division": "23 HVAC",
+  "code": "23 31 13",
+  "title": "Metal Ducts",
+  "scope": "Sheet metal ductwork"
+ },
+ {
+  "seq": 182,
+  "division": "23 HVAC",
+  "code": "23 33 46",
+  "title": "Flexible Ducts",
+  "scope": "Branch runs"
+ },
+ {
+  "seq": 183,
+  "division": "23 HVAC",
+  "code": "23 34 23",
+  "title": "HVAC Power Ventilators",
+  "scope": "Bath, laundry, and kitchen exhaust fans"
+ },
+ {
+  "seq": 184,
+  "division": "23 HVAC",
+  "code": "23 37 13",
+  "title": "Diffusers, Registers, and Grilles",
+  "scope": "Supply and return grilles"
+ },
+ {
+  "seq": 185,
+  "division": "23 HVAC",
+  "code": "23 51 00",
+  "title": "Breechings, Chimneys, and Stacks",
+  "scope": "Flues and vents"
+ },
+ {
+  "seq": 186,
+  "division": "23 HVAC",
+  "code": "23 54 16",
+  "title": "Fuel-Fired Furnaces",
+  "scope": "Gas furnaces"
+ },
+ {
+  "seq": 187,
+  "division": "23 HVAC",
+  "code": "23 72 00",
+  "title": "Air-to-Air Energy Recovery Equipment",
+  "scope": "ERV/HRV"
+ },
+ {
+  "seq": 188,
+  "division": "23 HVAC",
+  "code": "23 81 26",
+  "title": "Split-System Air-Conditioners",
+  "scope": "Condensers and air handlers"
+ },
+ {
+  "seq": 189,
+  "division": "23 HVAC",
+  "code": "23 81 43",
+  "title": "Air-Source Unitary Heat Pumps",
+  "scope": "Heat pump systems"
+ },
+ {
+  "seq": 190,
+  "division": "26 Electrical",
+  "code": "26 05 00",
+  "title": "Common Work Results for Electrical",
+  "scope": "Basic requirements"
+ },
+ {
+  "seq": 191,
+  "division": "26 Electrical",
+  "code": "26 05 19",
+  "title": "Low-Voltage Electrical Power Conductors and Cables",
+  "scope": "Romex, feeders"
+ },
+ {
+  "seq": 192,
+  "division": "26 Electrical",
+  "code": "26 05 26",
+  "title": "Grounding and Bonding",
+  "scope": "Ufer ground, bonding"
+ },
+ {
+  "seq": 193,
+  "division": "26 Electrical",
+  "code": "26 05 33",
+  "title": "Raceway and Boxes",
+  "scope": "Conduit and boxes"
+ },
+ {
+  "seq": 194,
+  "division": "26 Electrical",
+  "code": "26 05 43",
+  "title": "Underground Ducts and Raceways",
+  "scope": "Service laterals, site conduit"
+ },
+ {
+  "seq": 195,
+  "division": "26 Electrical",
+  "code": "26 09 23",
+  "title": "Lighting Control Devices",
+  "scope": "Dimmers, occupancy sensors"
+ },
+ {
+  "seq": 196,
+  "division": "26 Electrical",
+  "code": "26 24 16",
+  "title": "Panelboards",
+  "scope": "Unit load centers"
+ },
+ {
+  "seq": 197,
+  "division": "26 Electrical",
+  "code": "26 27 13",
+  "title": "Electricity Metering",
+  "scope": "Meter banks"
+ },
+ {
+  "seq": 198,
+  "division": "26 Electrical",
+  "code": "26 27 26",
+  "title": "Wiring Devices",
+  "scope": "Receptacles, switches, GFCI/AFCI"
+ },
+ {
+  "seq": 199,
+  "division": "26 Electrical",
+  "code": "26 28 16",
+  "title": "Enclosed Switches and Circuit Breakers",
+  "scope": "Disconnects"
+ },
+ {
+  "seq": 200,
+  "division": "26 Electrical",
+  "code": "26 43 13",
+  "title": "Surge Protection",
+  "scope": "Whole-home SPD"
+ },
+ {
+  "seq": 201,
+  "division": "26 Electrical",
+  "code": "26 51 00",
+  "title": "Interior Lighting",
+  "scope": "Fixtures, recessed lights"
+ },
+ {
+  "seq": 202,
+  "division": "26 Electrical",
+  "code": "26 56 00",
+  "title": "Exterior Lighting",
+  "scope": "Building-mounted lights"
+ },
+ {
+  "seq": 203,
+  "division": "27/28 Communications and Electronic Safety",
+  "code": "27 05 28",
+  "title": "Pathways for Communications Systems",
+  "scope": "Conduit and boxes for data"
+ },
+ {
+  "seq": 204,
+  "division": "27/28 Communications and Electronic Safety",
+  "code": "27 10 00",
+  "title": "Structured Cabling",
+  "scope": "Data and coax rough-in"
+ },
+ {
+  "seq": 205,
+  "division": "27/28 Communications and Electronic Safety",
+  "code": "28 13 00",
+  "title": "Access Control",
+  "scope": "Gates and entry systems"
+ },
+ {
+  "seq": 206,
+  "division": "27/28 Communications and Electronic Safety",
+  "code": "28 16 00",
+  "title": "Intrusion Detection",
+  "scope": "Security rough-in"
+ },
+ {
+  "seq": 207,
+  "division": "27/28 Communications and Electronic Safety",
+  "code": "28 23 00",
+  "title": "Video Surveillance",
+  "scope": "Community cameras"
+ },
+ {
+  "seq": 208,
+  "division": "27/28 Communications and Electronic Safety",
+  "code": "28 31 00",
+  "title": "Fire Detection and Alarm",
+  "scope": "Smoke and CO detection"
+ },
+ {
+  "seq": 209,
+  "division": "31 Earthwork",
+  "code": "31 05 13",
+  "title": "Soils for Earthwork",
+  "scope": "Structural fill and select fill"
+ },
+ {
+  "seq": 210,
+  "division": "31 Earthwork",
+  "code": "31 05 16",
+  "title": "Aggregates for Earthwork",
+  "scope": "Stone and gravel"
+ },
+ {
+  "seq": 211,
+  "division": "31 Earthwork",
+  "code": "31 10 00",
+  "title": "Site Clearing",
+  "scope": "Clearing and grubbing"
+ },
+ {
+  "seq": 212,
+  "division": "31 Earthwork",
+  "code": "31 13 00",
+  "title": "Selective Tree and Shrub Removal and Trimming",
+  "scope": "Tree removal and protection"
+ },
+ {
+  "seq": 213,
+  "division": "31 Earthwork",
+  "code": "31 14 00",
+  "title": "Earth Stripping and Stockpiling",
+  "scope": "Topsoil stripping"
+ },
+ {
+  "seq": 214,
+  "division": "31 Earthwork",
+  "code": "31 22 00",
+  "title": "Grading",
+  "scope": "Rough and finish grading"
+ },
+ {
+  "seq": 215,
+  "division": "31 Earthwork",
+  "code": "31 22 13",
+  "title": "Rough Grading",
+  "scope": "Mass grading, building pads"
+ },
+ {
+  "seq": 216,
+  "division": "31 Earthwork",
+  "code": "31 22 16",
+  "title": "Fine Grading",
+  "scope": "Final subgrade and topsoil grades"
+ },
+ {
+  "seq": 217,
+  "division": "31 Earthwork",
+  "code": "31 23 13",
+  "title": "Subgrade Preparation",
+  "scope": "Proof-rolling, undercut"
+ },
+ {
+  "seq": 218,
+  "division": "31 Earthwork",
+  "code": "31 23 16",
+  "title": "Excavation",
+  "scope": "Footings, utilities, detention"
+ },
+ {
+  "seq": 219,
+  "division": "31 Earthwork",
+  "code": "31 23 19",
+  "title": "Dewatering",
+  "scope": "Groundwater control"
+ },
+ {
+  "seq": 220,
+  "division": "31 Earthwork",
+  "code": "31 23 23",
+  "title": "Fill",
+  "scope": "Backfill and structural fill"
+ },
+ {
+  "seq": 221,
+  "division": "31 Earthwork",
+  "code": "31 25 00",
+  "title": "Erosion and Sedimentation Controls",
+  "scope": "SWPPP measures"
+ },
+ {
+  "seq": 222,
+  "division": "31 Earthwork",
+  "code": "31 25 13",
+  "title": "Erosion Controls",
+  "scope": "Matting, stabilization"
+ },
+ {
+  "seq": 223,
+  "division": "31 Earthwork",
+  "code": "31 25 14",
+  "title": "Stabilized Construction Entrances",
+  "scope": "Rock entrances"
+ },
+ {
+  "seq": 224,
+  "division": "31 Earthwork",
+  "code": "31 31 16",
+  "title": "Termite Control",
+  "scope": "Soil pre-treatment"
+ },
+ {
+  "seq": 225,
+  "division": "31 Earthwork",
+  "code": "31 31 16.13",
+  "title": "Chemical Termite Control Wood Treatment",
+  "scope": "Borate wood treatment"
+ },
+ {
+  "seq": 226,
+  "division": "31 Earthwork",
+  "code": "31 32 13",
+  "title": "Soil Mixing Stabilization",
+  "scope": "Lime or cement treatment"
+ },
+ {
+  "seq": 227,
+  "division": "31 Earthwork",
+  "code": "31 32 19",
+  "title": "Geosynthetic Soil Stabilization and Layer Separation",
+  "scope": "Geotextile, geogrid"
+ },
+ {
+  "seq": 228,
+  "division": "31 Earthwork",
+  "code": "31 36 00",
+  "title": "Gabions",
+  "scope": "Gabion walls and baskets"
+ },
+ {
+  "seq": 229,
+  "division": "31 Earthwork",
+  "code": "31 37 00",
+  "title": "Riprap",
+  "scope": "Outfalls and swales"
+ },
+ {
+  "seq": 230,
+  "division": "31 Earthwork",
+  "code": "31 62 00",
+  "title": "Driven Piles",
+  "scope": "Only if poor soils require deep foundations"
+ },
+ {
+  "seq": 231,
+  "division": "32 Exterior Improvements: Paving and Base",
+  "code": "32 11 23",
+  "title": "Aggregate Base Courses",
+  "scope": "Road and parking base"
+ },
+ {
+  "seq": 232,
+  "division": "32 Exterior Improvements: Paving and Base",
+  "code": "32 12 16",
+  "title": "Asphalt Paving",
+  "scope": "Streets, alleys, parking, driveways"
+ },
+ {
+  "seq": 233,
+  "division": "32 Exterior Improvements: Paving and Base",
+  "code": "32 13 13",
+  "title": "Concrete Paving",
+  "scope": "Drives, aprons, dumpster pads"
+ },
+ {
+  "seq": 234,
+  "division": "32 Exterior Improvements: Paving and Base",
+  "code": "32 13 73",
+  "title": "Concrete Paving Joint Sealants",
+  "scope": "Joint sealing"
+ },
+ {
+  "seq": 235,
+  "division": "32 Exterior Improvements: Paving and Base",
+  "code": "32 15 00",
+  "title": "Aggregate Surfacing",
+  "scope": "Gravel paths, utility access"
+ },
+ {
+  "seq": 236,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 14 00",
+  "title": "Unit Paving",
+  "scope": "Pavers and stone paving"
+ },
+ {
+  "seq": 237,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 14 13",
+  "title": "Precast Concrete Unit Paving",
+  "scope": "Patios, walks, plazas"
+ },
+ {
+  "seq": 238,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 14 16",
+  "title": "Brick Unit Paving",
+  "scope": "Brick walks and entries"
+ },
+ {
+  "seq": 239,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 14 40",
+  "title": "Stone Paving",
+  "scope": "Natural stone patios"
+ },
+ {
+  "seq": 240,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 16 13",
+  "title": "Concrete Curbs and Gutters",
+  "scope": "Street and parking curbs"
+ },
+ {
+  "seq": 241,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 16 23",
+  "title": "Sidewalks",
+  "scope": "Community sidewalks, ADA routes"
+ },
+ {
+  "seq": 242,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 17 13",
+  "title": "Parking Bumpers",
+  "scope": "Wheel stops"
+ },
+ {
+  "seq": 243,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 17 23",
+  "title": "Pavement Markings",
+  "scope": "Striping, fire lane marking"
+ },
+ {
+  "seq": 244,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 17 26",
+  "title": "Tactile Warning Surfacing",
+  "scope": "ADA detectable warnings"
+ },
+ {
+  "seq": 245,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 18 13",
+  "title": "Synthetic Grass Surfacing",
+  "scope": "Artificial turf areas"
+ },
+ {
+  "seq": 246,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 18 16.13",
+  "title": "Playground Protective Surfacing",
+  "scope": "Playground (amenity)"
+ },
+ {
+  "seq": 247,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 31 13",
+  "title": "Chain Link Fences and Gates",
+  "scope": "Perimeter and utility fencing"
+ },
+ {
+  "seq": 248,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 31 19",
+  "title": "Decorative Metal Fences and Gates",
+  "scope": "Community entry, pool, and patio fencing"
+ },
+ {
+  "seq": 249,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 32 13",
+  "title": "Cast-in-Place Concrete Retaining Walls",
+  "scope": "Grade changes"
+ },
+ {
+  "seq": 250,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 32 16",
+  "title": "Precast Concrete Retaining Walls",
+  "scope": "Block and modular walls"
+ },
+ {
+  "seq": 251,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 32 23",
+  "title": "Segmental Retaining Walls",
+  "scope": "SRW blocks with geogrid"
+ },
+ {
+  "seq": 252,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 32 29",
+  "title": "Timber Retaining Walls",
+  "scope": "Timber walls"
+ },
+ {
+  "seq": 253,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 32 36",
+  "title": "Gabion Retaining Walls",
+  "scope": "Gabion walls"
+ },
+ {
+  "seq": 254,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 33 00",
+  "title": "Site Furnishings",
+  "scope": "Benches, trash and pet-waste stations"
+ },
+ {
+  "seq": 255,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 35 00",
+  "title": "Screening Devices",
+  "scope": "Dumpster enclosures, privacy screens"
+ },
+ {
+  "seq": 256,
+  "division": "32 Exterior Improvements: Hardscape and Site Features",
+  "code": "32 39 13",
+  "title": "Manufactured Bollards",
+  "scope": "Bollards"
+ },
+ {
+  "seq": 257,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 01 90",
+  "title": "Operation and Maintenance of Planting",
+  "scope": "Establishment period and warranty"
+ },
+ {
+  "seq": 258,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 84 00",
+  "title": "Planting Irrigation",
+  "scope": "Irrigation system"
+ },
+ {
+  "seq": 259,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 84 13",
+  "title": "Drip Irrigation",
+  "scope": "Beds and shrubs"
+ },
+ {
+  "seq": 260,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 84 23",
+  "title": "Underground Sprinklers",
+  "scope": "Lawn and turf areas"
+ },
+ {
+  "seq": 261,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 90 00",
+  "title": "Planting",
+  "scope": "Overall planting package"
+ },
+ {
+  "seq": 262,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 91 13",
+  "title": "Soil Preparation",
+  "scope": "Topsoil, amendments"
+ },
+ {
+  "seq": 263,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 91 13.16",
+  "title": "Mulching",
+  "scope": "Planting beds"
+ },
+ {
+  "seq": 264,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 91 19",
+  "title": "Landscape Grading",
+  "scope": "Final planting grades"
+ },
+ {
+  "seq": 265,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 92 19",
+  "title": "Seeding",
+  "scope": "Lawn and slope seeding"
+ },
+ {
+  "seq": 266,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 92 23",
+  "title": "Sodding",
+  "scope": "Sod lawns"
+ },
+ {
+  "seq": 267,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 93 13",
+  "title": "Ground Covers",
+  "scope": "Groundcovers"
+ },
+ {
+  "seq": 268,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 93 23",
+  "title": "Plants and Bulbs",
+  "scope": "Perennials and annuals"
+ },
+ {
+  "seq": 269,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 93 33",
+  "title": "Shrubs",
+  "scope": "Foundation and screening shrubs"
+ },
+ {
+  "seq": 270,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 93 43",
+  "title": "Trees",
+  "scope": "Street and yard trees"
+ },
+ {
+  "seq": 271,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 94 00",
+  "title": "Planting Accessories",
+  "scope": "Edging, staking"
+ },
+ {
+  "seq": 272,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 94 13",
+  "title": "Landscape Edging",
+  "scope": "Bed edging"
+ },
+ {
+  "seq": 273,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 94 50",
+  "title": "Tree Guying",
+  "scope": "Tree staking"
+ },
+ {
+  "seq": 274,
+  "division": "32 Exterior Improvements: Planting and Irrigation",
+  "code": "32 96 00",
+  "title": "Transplanting",
+  "scope": "Relocating existing trees and shrubs"
+ },
+ {
+  "seq": 275,
+  "division": "33 Utilities",
+  "code": "33 01 10",
+  "title": "Disinfection of Water Utility Piping",
+  "scope": "Water line testing"
+ },
+ {
+  "seq": 276,
+  "division": "33 Utilities",
+  "code": "33 01 30",
+  "title": "Operation and Maintenance of Sewer Utilities",
+  "scope": "Sewer and manhole testing"
+ },
+ {
+  "seq": 277,
+  "division": "33 Utilities",
+  "code": "33 05 00",
+  "title": "Common Work Results for Utilities",
+  "scope": "Trenching, bedding, pipe materials"
+ },
+ {
+  "seq": 278,
+  "division": "33 Utilities",
+  "code": "33 12 13",
+  "title": "Water Service Connections",
+  "scope": "Unit water services"
+ },
+ {
+  "seq": 279,
+  "division": "33 Utilities",
+  "code": "33 12 16",
+  "title": "Water Utility Distribution Valves",
+  "scope": "Gate valves, curb stops"
+ },
+ {
+  "seq": 280,
+  "division": "33 Utilities",
+  "code": "33 12 19",
+  "title": "Water Utility Distribution Fire Hydrants",
+  "scope": "Hydrants"
+ },
+ {
+  "seq": 281,
+  "division": "33 Utilities",
+  "code": "33 12 33",
+  "title": "Water Utility Metering",
+  "scope": "Water meters"
+ },
+ {
+  "seq": 282,
+  "division": "33 Utilities",
+  "code": "33 14 13",
+  "title": "Public Water Utility Distribution Piping",
+  "scope": "Water mains"
+ },
+ {
+  "seq": 283,
+  "division": "33 Utilities",
+  "code": "33 14 16",
+  "title": "Site Water Utility Distribution Piping",
+  "scope": "On-site water lines"
+ },
+ {
+  "seq": 284,
+  "division": "33 Utilities",
+  "code": "33 31 00",
+  "title": "Sanitary Utility Sewerage Piping",
+  "scope": "Sewer mains and laterals"
+ },
+ {
+  "seq": 285,
+  "division": "33 Utilities",
+  "code": "33 32 00",
+  "title": "Wastewater Utility Pump Stations",
+  "scope": "Lift stations, if required"
+ },
+ {
+  "seq": 286,
+  "division": "33 Utilities",
+  "code": "33 39 00",
+  "title": "Sanitary Utility Sewerage Structures",
+  "scope": "Manholes and cleanouts"
+ },
+ {
+  "seq": 287,
+  "division": "33 Utilities",
+  "code": "33 41 00",
+  "title": "Storm Utility Drainage Piping",
+  "scope": "Storm mains and laterals"
+ },
+ {
+  "seq": 288,
+  "division": "33 Utilities",
+  "code": "33 44 00",
+  "title": "Storm Utility Water Drains",
+  "scope": "Area drains, catch basins"
+ },
+ {
+  "seq": 289,
+  "division": "33 Utilities",
+  "code": "33 46 00",
+  "title": "Subdrainage",
+  "scope": "Foundation and French drains"
+ },
+ {
+  "seq": 290,
+  "division": "33 Utilities",
+  "code": "33 47 00",
+  "title": "Ponds and Reservoirs",
+  "scope": "Detention and retention ponds"
+ },
+ {
+  "seq": 291,
+  "division": "33 Utilities",
+  "code": "33 49 00",
+  "title": "Storm Drainage Structures",
+  "scope": "Manholes, inlets, headwalls"
+ },
+ {
+  "seq": 292,
+  "division": "33 Utilities",
+  "code": "33 51 13",
+  "title": "Natural-Gas Piping",
+  "scope": "Site gas mains and services"
+ },
+ {
+  "seq": 293,
+  "division": "33 Utilities",
+  "code": "33 71 19",
+  "title": "Electrical Underground Ducts and Manholes",
+  "scope": "Primary and secondary conduit, vaults"
+ },
+ {
+  "seq": 294,
+  "division": "33 Utilities",
+  "code": "33 73 00",
+  "title": "Utility Transformers",
+  "scope": "Padmount transformers"
+ },
+ {
+  "seq": 295,
+  "division": "33 Utilities",
+  "code": "33 82 00",
+  "title": "Communications Distribution",
+  "scope": "Site telecom and fiber"
+ }
+]

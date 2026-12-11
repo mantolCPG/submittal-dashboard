@@ -1,0 +1,169 @@
+// Submittal Dashboard data model.
+// Company-wide lists (CSI sections, submittal types, cost code to CSI map, cover templates)
+// sit beside per-project records (members, purchasing agent assignments, required submittals, packages).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String?
+  isCompanyAdmin Boolean         @default(false)
+  createdAt      DateTime        @default(now())
+  lastSignInAt   DateTime?
+  memberships    ProjectMember[]
+  packages       Package[]
+}
+
+model CsiSection {
+  id        String  @id @default(cuid())
+  division  String
+  code      String  @unique // e.g. "09 21 16"
+  title     String
+  scope     String  @default("")
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model SubmittalType {
+  id        String  @id @default(cuid())
+  name      String  @unique // name shown in the app
+  formaName String // must match a type configured in Forma (Submittals > Settings > Types)
+  sortOrder Int     @default(0)
+  defaultOn Boolean @default(false)
+}
+
+// Company-wide: which cost code covers which CSI spec section.
+model CostCodeCsi {
+  id       String @id @default(cuid())
+  costCode String
+  csiCode  String // spec section, e.g. "09 21 16", or a division prefix such as "09"
+  @@unique([costCode, csiCode])
+  @@index([csiCode])
+}
+
+model Project {
+  id              String               @id @default(cuid())
+  name            String
+  number          String               @default("")
+  market          String               @default("")
+  preparedBy      String               @default("")
+  targetStart     DateTime?
+  reviewCycleDays Int                  @default(14)
+  defaultPriority String               @default("Normal")
+  createdAt       DateTime             @default(now())
+  members         ProjectMember[]
+  costCodes       CostCodeAssignment[]
+  submittals      RequiredSubmittal[]
+  coverTemplate   CoverTemplate?       @relation(fields: [coverTemplateId], references: [id])
+  coverTemplateId String?
+}
+
+model ProjectMember {
+  id        String   @id @default(cuid())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  role      String   @default("MEMBER") // ADMIN | MEMBER
+  createdAt DateTime @default(now())
+  @@unique([projectId, userId])
+}
+
+// Per project: which purchasing agent owns which cost code.
+model CostCodeAssignment {
+  id          String  @id @default(cuid())
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId   String
+  costCode    String
+  description String  @default("")
+  agentName   String  @default("")
+  agentEmail  String  @default("")
+  @@unique([projectId, costCode])
+}
+
+model RequiredSubmittal {
+  id                    String    @id @default(cuid())
+  project               Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId             String
+  sortOrder             Int       @default(0)
+  specSection           String
+  specSectionName       String    @default("")
+  subSpecSection        String    @default("")
+  title                 String
+  description           String    @default("")
+  type                  String    @default("")
+  priority              String    @default("Normal")
+  responsibleContractor String    @default("")
+  submitterDueDate      DateTime?
+  manager               String    @default("") // manual override; blank = use the cost code map
+  managerDueDate        DateTime?
+  watchers              String    @default("")
+  requiredDate          DateTime?
+  requiredApprovalDate  DateTime?
+  requiredOnJobSiteDate DateTime?
+  leadTimeDays          Int?
+  createdAt             DateTime  @default(now())
+  packages              Package[]
+  @@index([projectId])
+}
+
+model CoverTemplate {
+  id        String    @id @default(cuid())
+  name      String
+  fileKey   String // stored PDF
+  fieldMap  Json      @default("{}") // PDF form field name -> app field key
+  createdAt DateTime  @default(now())
+  projects  Project[]
+}
+
+model Package {
+  id            String            @id @default(cuid())
+  submittal     RequiredSubmittal @relation(fields: [submittalId], references: [id], onDelete: Cascade)
+  submittalId   String
+  revision      Int               @default(0)
+  vendor        String            @default("")
+  remarks       String            @default("")
+  changeSummary String            @default("")
+  bodyFileKey   String? // vendor documents only, merged and flagged; the cover is added on top
+  mergedFileKey String? // cover + body: the file that goes to Forma
+  pageCount     Int               @default(0)
+  removedPages  Json              @default("[]") // prior-revision pages with no match in this one
+  createdBy     User              @relation(fields: [createdById], references: [id])
+  createdById   String
+  createdAt     DateTime          @default(now())
+  files         PackageFile[]
+  pages         PackagePage[]
+  @@unique([submittalId, revision])
+}
+
+model PackageFile {
+  id        String  @id @default(cuid())
+  package   Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  packageId String
+  fileName  String
+  fileKey   String
+  pdfKey    String?
+  sha256    String
+  sortOrder Int     @default(0)
+}
+
+// One row per page of the merged package (cover excluded); used for revision comparison.
+model PackagePage {
+  id          String  @id @default(cuid())
+  package     Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  packageId   String
+  pageNumber  Int // 1-based within vendor documents
+  sourceFile  String
+  textHash    String
+  text        String  @default("")
+  status      String  @default("new") // new | unchanged | changed | unreadable
+  matchedPage Int? // page number in the prior revision it was compared to
+}

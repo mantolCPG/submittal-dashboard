@@ -1,0 +1,29 @@
+# One-click test deployment on Render: a web service plus a free Postgres database.
+# Demo sign-in is on (no Microsoft 365 setup needed). Do not load real project data here.
+databases:
+  - name: submittal-db
+    plan: free
+    databaseName: submittal
+    user: submittal
+
+services:
+  - type: web
+    name: submittal-dashboard
+    runtime: docker
+    plan: free
+    healthCheckPath: /signin
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: submittal-db
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_TRUST_HOST
+        value: "true"
+      - key: AUTH_DEMO_MODE
+        value: "1"
+      - key: COMPANY_NAME
+        value: "CenterPark Group"
+      - key: ANTHROPIC_API_KEY
+        sync: false

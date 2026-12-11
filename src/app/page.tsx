@@ -1,103 +1,72 @@
-import Image from "next/image";
+import Link from "next/link";
+import { prisma } from "@/lib/db";
+import { requireUser } from "@/lib/session";
+import { createProject } from "@/app/actions/projects";
 
-export default function Home() {
+export default async function Home() {
+  const user = await requireUser();
+  const projects = await prisma.project.findMany({
+    where: user.isCompanyAdmin ? {} : { members: { some: { userId: user.id } } },
+    orderBy: { createdAt: "desc" },
+    include: { _count: { select: { submittals: true, members: true } } },
+  });
+  const built = await prisma.package.groupBy({ by: ["submittalId"], where: { submittal: { projectId: { in: projects.map((p) => p.id) } } } });
+  const builtBySub = new Set(built.map((b) => b.submittalId));
+  const subs = await prisma.requiredSubmittal.findMany({ where: { projectId: { in: projects.map((p) => p.id) } }, select: { id: true, projectId: true } });
+  const done = new Map<string, number>();
+  for (const s of subs) if (builtBySub.has(s.id)) done.set(s.projectId, (done.get(s.projectId) ?? 0) + 1);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="space-y-8">
+      <div className="flex items-end justify-between">
+        <div>
+          <h1 className="text-3xl font-semibold text-white">Projects</h1>
+          <p className="mt-1 text-sm text-slate-500">Pick a project to build submittal packages or export its Forma log.</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((p) => {
+          const total = p._count.submittals;
+          const n = done.get(p.id) ?? 0;
+          const pct = total ? Math.round((n / total) * 100) : 0;
+          return (
+            <Link key={p.id} href={`/projects/${p.id}`} className="card group block p-5 transition hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_0.5px_rgb(255_255_255/0.2),0_30px_60px_-30px_rgb(10_132_255/0.35)]">
+              <div className="text-[12px] font-medium text-slate-500">{[p.number, p.market].filter(Boolean).join("  ·  ") || "Project"}</div>
+              <div className="mt-1 text-lg font-semibold text-white">{p.name}</div>
+              <div className="mt-5 flex items-baseline gap-1.5">
+                <span className="text-2xl font-semibold text-white tabular-nums">{n}</span>
+                <span className="text-sm text-slate-500">of {total} submittals packaged</span>
+              </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/8">
+                <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "linear-gradient(90deg, #0a84ff, #5e5ce6)" }} />
+              </div>
+              <div className="mt-4 flex items-center justify-between text-[12px] text-slate-500">
+                <span>{p._count.members} member{p._count.members === 1 ? "" : "s"}</span>
+                <span className="text-brand-700 opacity-0 transition group-hover:opacity-100">Open →</span>
+              </div>
+            </Link>
+          );
+        })}
+
+        {user.isCompanyAdmin && (
+          <div className="card p-5" style={{ background: "rgb(255 255 255 / 0.02)", boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.08)" }}>
+            <div className="text-lg font-semibold text-white">New project</div>
+            <form action={createProject} className="mt-4 space-y-2.5">
+              <input name="name" required className="input" placeholder="Project name" />
+              <div className="grid grid-cols-2 gap-2.5">
+                <input name="number" className="input" placeholder="Number" />
+                <input name="market" className="input" placeholder="CPG market" />
+              </div>
+              <button className="btn-primary w-full py-2">Create project</button>
+            </form>
+          </div>
+        )}
+      </div>
+
+      {projects.length === 0 && !user.isCompanyAdmin && (
+        <div className="card p-10 text-center text-slate-500">You have not been added to a project yet. Ask a project admin to invite you.</div>
+      )}
     </div>
   );
 }
