@@ -416,6 +416,9 @@ async function drawDefaultCover(d: CoverData) {
         f.setFontSize(8);
       }
     }
+    // Light hint in the open space where each party applies its stamp.
+    const hint = "PLACE STAMP HERE";
+    text(hint, x + (sw - bold.widthOfTextAtSize(hint, 6.5)) / 2, sy + 68, 6.5, bold, rgb(0.74, 0.76, 0.79));
     // Signature and date lines at the bottom of every stamp.
     page.drawLine({ start: { x: x + 7, y: sy + 26 }, end: { x: x + sw - 7, y: sy + 26 }, thickness: 0.5, color: p.color });
     text("REVIEWED BY", x + 7, sy + 18, 5.8, bold, p.color);
