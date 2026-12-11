@@ -40,7 +40,30 @@ model SubmittalType {
   defaultOn Boolean @default(false)
 }
 
-// Company-wide: which cost code covers which CSI spec section.
+// Company-wide purchasing team. Email is what goes in Forma's Manager column.
+model Purchaser {
+  id    String @id @default(cuid())
+  name  String @unique
+  title String @default("")
+  email String @default("")
+}
+
+// Company-wide cost code master (CP Cost Code Master workbook).
+model CostCode {
+  id            String  @id @default(cuid())
+  code          String  @unique
+  description   String  @default("")
+  active        Boolean @default(true)
+  division      String  @default("") // two-digit CSI division, e.g. "09"
+  divisionTitle String  @default("")
+  purchaserName String  @default("") // matches Purchaser.name; blank = unassigned
+  bundle        String  @default("")
+  notes         String  @default("")
+  @@index([division])
+}
+
+// Company-wide: which cost code covers which CSI spec section (or prefix).
+// Grows as project admins pick a cost code for a spec section, so later projects fill in automatically.
 model CostCodeCsi {
   id       String @id @default(cuid())
   costCode String
@@ -102,6 +125,7 @@ model RequiredSubmittal {
   type                  String    @default("")
   priority              String    @default("Normal")
   responsibleContractor String    @default("")
+  costCode              String    @default("") // chosen cost code; blank = work it out from the maps
   submitterDueDate      DateTime?
   manager               String    @default("") // manual override; blank = use the cost code map
   managerDueDate        DateTime?

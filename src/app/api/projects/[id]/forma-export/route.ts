@@ -1,18 +1,14 @@
 import ExcelJS from "exceljs";
 import { prisma } from "@/lib/db";
 import { requireProject } from "@/lib/session";
-import { FORMA_COLUMNS, makeManagerResolver, effectiveManager } from "@/lib/forma";
+import { FORMA_COLUMNS, loadManagerResolver } from "@/lib/forma";
 import { workbookResponse } from "@/lib/sheets";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { project } = await requireProject(id, "ADMIN");
-  const [subs, map, agents] = await Promise.all([
-    prisma.requiredSubmittal.findMany({ where: { projectId: id }, orderBy: { sortOrder: "asc" } }),
-    prisma.costCodeCsi.findMany(),
-    prisma.costCodeAssignment.findMany({ where: { projectId: id } }),
-  ]);
-  const resolve = makeManagerResolver(map, agents);
+  const subs = await prisma.requiredSubmittal.findMany({ where: { projectId: id }, orderBy: { sortOrder: "asc" } });
+  const resolve = await loadManagerResolver(id);
 
   const wb = new ExcelJS.Workbook();
   // Sheet name matches the V3 generator's tab so the file is recognisable.
@@ -22,7 +18,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   for (const s of subs) {
     ws.addRow({
       ...s,
-      manager: effectiveManager(s, resolve).value,
+      manager: resolve(s).value,
       leadTimeDays: s.leadTimeDays ?? undefined,
     });
   }

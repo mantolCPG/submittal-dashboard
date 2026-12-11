@@ -8,18 +8,17 @@ import { uploadAgents, saveAgent, deleteAgent } from "@/app/actions/costcodes";
 export default async function ProjectCostCodes({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   await requireProject(id, "ADMIN");
-  const [agents, links] = await Promise.all([
+  const [agents, master] = await Promise.all([
     prisma.costCodeAssignment.findMany({ where: { projectId: id }, orderBy: { costCode: "asc" } }),
-    prisma.costCodeCsi.findMany({ orderBy: { csiCode: "asc" } }),
+    prisma.costCode.findMany({ select: { code: true, description: true, purchaserName: true, division: true } }),
   ]);
-  const csiFor = new Map<string, string[]>();
-  for (const l of links) csiFor.set(l.costCode, [...(csiFor.get(l.costCode) ?? []), l.csiCode]);
+  const company = new Map(master.map((c) => [c.code, c]));
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <div className="card overflow-x-auto">
         <table className="table">
-          <thead><tr><th>Cost code</th><th>Description</th><th>Purchasing agent</th><th>Email (goes in Forma Manager)</th><th>CSI sections covered</th><th></th></tr></thead>
+          <thead><tr><th>Cost code</th><th>Description</th><th>Purchaser on this project</th><th>Email (Forma Manager)</th><th>Company default</th><th></th></tr></thead>
           <tbody>
             {agents.map((a) => (
               <tr key={a.id}>
@@ -27,17 +26,19 @@ export default async function ProjectCostCodes({ params }: { params: Promise<{ i
                 <td>{a.description}</td>
                 <td>{a.agentName}</td>
                 <td>{a.agentEmail || <span className="pill bg-amber-100 text-amber-800">Missing</span>}</td>
-                <td className="text-xs text-slate-600">{csiFor.get(a.costCode)?.join(", ") ?? <span className="text-amber-700">Not in cost code map</span>}</td>
+                <td className="text-xs text-slate-600">{company.get(a.costCode)?.purchaserName ?? <span className="text-amber-700">Not in cost code master</span>}</td>
                 <td><form action={deleteAgent.bind(null, id, a.id)}><ConfirmButton label="Delete" /></form></td>
               </tr>
             ))}
-            {agents.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-slate-500">No purchasing agent assignments yet.</td></tr>}
+            {agents.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-slate-500">No overrides. This project uses the company purchaser for every cost code.</td></tr>}
           </tbody>
         </table>
       </div>
       <aside className="space-y-4">
         <div className="card p-4">
-          <h3 className="font-semibold">Upload assignments</h3>
+          <h3 className="font-semibold">Project overrides</h3>
+          <p className="mt-1 text-sm text-slate-600">Purchasers come from the company cost code master. Add a row here only when someone else buys a cost code on this job.</p>
+          <h3 className="mt-4 font-semibold">Upload overrides</h3>
           <p className="mt-1 text-sm text-slate-600">
             Columns: Cost Code, Description, Purchasing Agent, Email. <a className="text-brand-700 underline" href="/api/samples/purchasing-agents">Sample file</a>
           </p>
@@ -54,7 +55,7 @@ export default async function ProjectCostCodes({ params }: { params: Promise<{ i
           </form>
         </div>
         <p className="text-xs text-slate-500">
-          Which CSI sections each cost code covers is set company-wide on the <Link className="underline" href="/admin/cost-codes">cost code map</Link>.
+          Company purchasers and cost codes are under <Link className="underline" href="/admin/cost-codes">Company settings &gt; Cost codes</Link>.
         </p>
       </aside>
     </div>

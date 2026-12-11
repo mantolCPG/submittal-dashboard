@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { requireProject } from "@/lib/session";
-import { makeManagerResolver, effectiveManager } from "@/lib/forma";
+import { loadManagerResolver } from "@/lib/forma";
+import { CostCodePicker } from "@/components/CostCodePicker";
 import { UploadForm } from "@/components/UploadForm";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { uploadSubmittalList, deleteSubmittal, deleteAllSubmittals } from "@/app/actions/submittals";
@@ -9,18 +10,17 @@ import { uploadSubmittalList, deleteSubmittal, deleteAllSubmittals } from "@/app
 export default async function RequiredSubmittals({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { isAdmin } = await requireProject(id);
-  const [subs, map, agents] = await Promise.all([
+  const [subs, resolve] = await Promise.all([
     prisma.requiredSubmittal.findMany({
       where: { projectId: id },
       orderBy: { sortOrder: "asc" },
       include: { packages: { orderBy: { revision: "desc" }, take: 1, select: { revision: true, createdAt: true } } },
     }),
-    prisma.costCodeCsi.findMany(),
-    prisma.costCodeAssignment.findMany({ where: { projectId: id } }),
+    loadManagerResolver(id),
   ]);
-  const resolve = makeManagerResolver(map, agents);
-  const rows = subs.map((s) => ({ ...s, mgr: effectiveManager(s, resolve) }));
-  const missing = rows.filter((r) => r.mgr.source === "missing").length;
+  const rows = subs.map((s) => ({ ...s, mgr: resolve(s) }));
+  const missing = rows.filter((r) => !r.mgr.value).length;
+  const toPick = rows.filter((r) => r.mgr.source === "choose").length;
 
   return (
     <div className="space-y-5">
@@ -47,9 +47,10 @@ export default async function RequiredSubmittals({ params }: { params: Promise<{
             <a href={`/api/projects/${id}/forma-export`} className="btn-primary mt-3">Download Forma import (.xlsx)</a>
             {missing > 0 && (
               <p className="mt-2 text-sm text-amber-700">
-                {missing} row{missing === 1 ? " has" : "s have"} no Manager. Add the{" "}
-                <Link className="underline" href={`/projects/${id}/cost-codes`}>purchasing agents</Link> or the{" "}
-                <Link className="underline" href="/admin/cost-codes">cost code map</Link>.
+                {missing} row{missing === 1 ? " has" : "s have"} no Manager email
+                {toPick > 0 ? `; ${toPick} need a cost code picked below` : ""}. Fix the rest under{" "}
+                <Link className="underline" href="/admin/cost-codes">Cost codes</Link> or{" "}
+                <Link className="underline" href="/admin/purchasers">Purchasers</Link>.
               </p>
             )}
           </div>
@@ -79,13 +80,21 @@ export default async function RequiredSubmittals({ params }: { params: Promise<{
                 </td>
                 <td className="whitespace-nowrap">{r.type}</td>
                 <td>
-                  {r.mgr.value ? (
-                    <span>
-                      {r.mgr.value}
-                      <span className="ml-1 text-xs text-slate-400">{r.mgr.source === "override" ? "(set manually)" : `(cost code ${r.mgr.costCode})`}</span>
-                    </span>
+                  {r.mgr.source === "choose" ? (
+                    isAdmin ? (
+                      <CostCodePicker projectId={id} submittalId={r.id} candidates={r.mgr.candidates} />
+                    ) : (
+                      <span className="pill bg-amber-100 text-amber-800">Cost code not picked yet</span>
+                    )
                   ) : (
-                    <span className="pill bg-amber-100 text-amber-800">{r.mgr.costCode ? `No agent for ${r.mgr.costCode}` : "No cost code"}</span>
+                    <div>
+                      <div className="text-slate-900">{r.mgr.name || "—"}</div>
+                      <div className="text-xs text-slate-500">
+                        {r.mgr.source === "override" ? "Set manually" : r.mgr.costCode ? `Cost code ${r.mgr.costCode}` : ""}
+                        {r.mgr.value && r.mgr.value !== r.mgr.name ? ` · ${r.mgr.value}` : ""}
+                      </div>
+                      {r.mgr.problem && <span className="pill mt-1 bg-amber-100 text-amber-800">{r.mgr.problem}</span>}
+                    </div>
                   )}
                 </td>
                 <td>{r.responsibleContractor}</td>

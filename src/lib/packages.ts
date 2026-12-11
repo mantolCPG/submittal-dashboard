@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { getFile, putFile } from "@/lib/storage";
 import { toPdf, extractPageTexts, pageContentHash, buildCover, drawRevisionFlag, drawFooter, sha256, PDFDocument, StandardFonts, type CoverData } from "@/lib/pdf";
 import { comparePages, narrativeSummary, type PriorPage } from "@/lib/revisions";
-import { makeManagerResolver, effectiveManager } from "@/lib/forma";
+import { loadManagerResolver } from "@/lib/forma";
 
 /** Submittal number in the V3 style: spec section plus a 2-digit count within that section, e.g. "09 21 16-02". */
 export async function submittalNumber(s: RequiredSubmittal) {
@@ -17,9 +17,7 @@ export async function submittalNumber(s: RequiredSubmittal) {
 }
 
 async function coverData(pkg: Package, s: RequiredSubmittal, project: Project, creator: User, contents: CoverData["contents"]): Promise<CoverData> {
-  const resolve = makeManagerResolver(await prisma.costCodeCsi.findMany(), await prisma.costCodeAssignment.findMany({ where: { projectId: project.id } }));
-  const mgrEmail = effectiveManager(s, resolve).value;
-  const agent = await prisma.costCodeAssignment.findFirst({ where: { projectId: project.id, agentEmail: mgrEmail } });
+  const mgr = (await loadManagerResolver(project.id))(s);
   return {
     companyName: process.env.COMPANY_NAME ?? "",
     projectName: project.name,
@@ -31,7 +29,7 @@ async function coverData(pkg: Package, s: RequiredSubmittal, project: Project, c
     title: s.title,
     type: s.type,
     vendor: pkg.vendor || s.responsibleContractor,
-    manager: agent?.agentName ? `${agent.agentName} (${mgrEmail})` : mgrEmail,
+    manager: mgr.name && mgr.value && mgr.name !== mgr.value ? `${mgr.name} (${mgr.value})` : mgr.name || mgr.value,
     preparedBy: creator.name ?? creator.email,
     date: pkg.createdAt.toLocaleDateString("en-US"),
     pageCount: pkg.pageCount,

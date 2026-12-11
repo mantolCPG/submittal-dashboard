@@ -11,7 +11,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         tabs={[
           { href: "/csi", label: "CSI list" },
           { href: "/types", label: "Submittal types" },
-          { href: "/cost-codes", label: "Cost code map" },
+          { href: "/cost-codes", label: "Cost codes" },
+          { href: "/purchasers", label: "Purchasers" },
           { href: "/covers", label: "Cover pages" },
           { href: "/users", label: "Users" },
         ]}

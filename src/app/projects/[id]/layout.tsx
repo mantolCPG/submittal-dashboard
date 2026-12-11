@@ -8,7 +8,7 @@ export default async function ProjectLayout({ children, params }: { children: Re
     { href: "", label: "Required submittals" },
     { href: "/library", label: "Package library" },
     { href: "/members", label: "Members" },
-    ...(isAdmin ? [{ href: "/cost-codes", label: "Purchasing agents" }, { href: "/settings", label: "Settings" }] : []),
+    ...(isAdmin ? [{ href: "/cost-codes", label: "Purchaser overrides" }, { href: "/settings", label: "Settings" }] : []),
   ];
   return (
     <div>

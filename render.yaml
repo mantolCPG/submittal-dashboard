@@ -25,5 +25,7 @@ services:
         value: "1"
       - key: COMPANY_NAME
         value: "CenterPark Group"
+      - key: PURCHASER_EMAIL_DOMAIN
+        value: "centerparkgroup.com"
       - key: ANTHROPIC_API_KEY
         sync: false

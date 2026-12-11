@@ -121,6 +121,7 @@ export async function updateSubmittal(projectId: string, id: string, fd: FormDat
       requiredApprovalDate: parseDate(str(fd, "requiredApprovalDate")),
       requiredOnJobSiteDate: parseDate(str(fd, "requiredOnJobSiteDate")),
       leadTimeDays: lead ? Number(lead) || null : null,
+      costCode: str(fd, "costCode"),
     },
   });
   revalidatePath(`/projects/${projectId}`);
@@ -136,5 +137,23 @@ export async function deleteSubmittal(projectId: string, id: string) {
 export async function deleteAllSubmittals(projectId: string) {
   await requireProject(projectId, "ADMIN");
   await prisma.requiredSubmittal.deleteMany({ where: { projectId } });
+  revalidatePath(`/projects/${projectId}`);
+}
+
+/**
+ * Sets the cost code on one required submittal. With `remember`, also links the spec section to that cost code
+ * company-wide, so the same spec section fills in by itself on this and future projects.
+ */
+export async function setSubmittalCostCode(projectId: string, id: string, costCode: string, remember: boolean) {
+  await requireProject(projectId, "ADMIN");
+  const s = await prisma.requiredSubmittal.update({ where: { id, projectId }, data: { costCode } });
+  if (remember && costCode) {
+    await prisma.costCodeCsi.upsert({
+      where: { costCode_csiCode: { costCode, csiCode: s.specSection } },
+      update: {},
+      create: { costCode, csiCode: s.specSection },
+    });
+    // Rows elsewhere with the same spec section and no choice now follow the new link; nothing else to update.
+  }
   revalidatePath(`/projects/${projectId}`);
 }

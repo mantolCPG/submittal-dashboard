@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireProject } from "@/lib/session";
-import { FORMA_COLUMNS, makeManagerResolver } from "@/lib/forma";
+import { FORMA_COLUMNS, loadManagerResolver } from "@/lib/forma";
 import { updateSubmittal } from "@/app/actions/submittals";
 
 const DATE_KEYS = new Set(["submitterDueDate", "managerDueDate", "requiredDate", "requiredApprovalDate", "requiredOnJobSiteDate"]);
@@ -13,8 +13,7 @@ export default async function EditSubmittal({ params }: { params: Promise<{ id: 
   const s = await prisma.requiredSubmittal.findUnique({ where: { id: sid, projectId: id } });
   if (!s) notFound();
   const types = await prisma.submittalType.findMany({ orderBy: { sortOrder: "asc" } });
-  const resolve = makeManagerResolver(await prisma.costCodeCsi.findMany(), await prisma.costCodeAssignment.findMany({ where: { projectId: id } }));
-  const mapped = resolve(s.specSection);
+  const mapped = (await loadManagerResolver(id))({ ...s, manager: "" });
   const val = (k: string) => {
     const v = (s as Record<string, unknown>)[k];
     if (v instanceof Date) return v.toISOString().slice(0, 10);
@@ -43,17 +42,21 @@ export default async function EditSubmittal({ params }: { params: Promise<{ id: 
                 defaultValue={val(c.key)}
                 type={DATE_KEYS.has(c.key) ? "date" : c.key === "leadTimeDays" ? "number" : "text"}
                 className="input"
-                placeholder={c.key === "manager" ? mapped.agent?.agentEmail ?? "No purchasing agent mapped" : undefined}
+                placeholder={c.key === "manager" ? mapped.value || "No purchasing agent found" : undefined}
               />
             )}
             {c.key === "manager" && (
               <p className="mt-1 text-xs text-slate-500">
-                Leave blank to use the cost code map
-                {mapped.costCode ? ` (cost code ${mapped.costCode}: ${mapped.agent?.agentEmail || "no agent assigned"})` : " (no cost code covers this section)"}.
+                Leave blank to use the cost code master
+                {mapped.costCode ? ` (cost code ${mapped.costCode}: ${mapped.name || "no purchaser"}${mapped.value ? `, ${mapped.value}` : ""})` : mapped.source === "choose" ? " (pick a cost code on the list)" : ` (${mapped.problem ?? "no cost code found"})`}.
               </p>
             )}
           </div>
         ))}
+      </div>
+      <div>
+        <label className="label">Cost code (not exported; decides the Manager)</label>
+        <input name="costCode" defaultValue={s.costCode} className="input max-w-xs" placeholder="Blank = use the cost code master" />
       </div>
       <div className="flex gap-2">
         <button className="btn-primary">Save</button>
