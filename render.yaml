@@ -23,6 +23,8 @@ services:
         value: "true"
       - key: AUTH_DEMO_MODE
         value: "1"
+      - key: APP_URL
+        value: https://submittal-dashboard.onrender.com
       - key: COMPANY_NAME
         value: "CenterPark Group"
       - key: PURCHASER_EMAIL_DOMAIN

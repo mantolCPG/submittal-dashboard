@@ -5,6 +5,7 @@ import { promises as fs } from "fs";
 import os from "os";
 import path from "path";
 import crypto from "crypto";
+import QRCode from "qrcode";
 
 const run = promisify(execFile);
 
@@ -101,6 +102,8 @@ export type CoverData = {
   requiredOnSiteDate: string;
   leadTime: string;
   status: string;
+  packageCode: string;
+  qrUrl: string;
   preparedBy: string;
   date: string;
   pageCount: number;
@@ -132,6 +135,7 @@ export const COVER_FIELDS: { key: keyof CoverData; label: string }[] = [
   { key: "requiredOnSiteDate", label: "Required on job site date" },
   { key: "leadTime", label: "Lead time" },
   { key: "status", label: "Status" },
+  { key: "packageCode", label: "Package ID" },
   { key: "preparedBy", label: "Prepared by" },
   { key: "date", label: "Date" },
   { key: "pageCount", label: "Page count" },
@@ -275,12 +279,22 @@ async function drawDefaultCover(d: CoverData) {
   const pillW = bold.widthOfTextAtSize(rev, 10) + 16;
   page.drawRectangle({ x: M + numW + 12, y: y - 18, width: pillW, height: 20, color: d.revision > 0 ? red : ink });
   text(rev, M + numW + 20, y - 11.5, 10, bold, rgb(1, 1, 1));
-  // Status and date at the right.
-  right("STATUS", W - M, y + 8, 7.5, bold, grey);
-  right((d.status || "Open").toUpperCase(), W - M, y - 6, 13, bold, blue);
-  right(`Issued ${d.date}`, W - M, y - 20, 8.5, reg, grey);
+  // QR code (opens this package in the app) and status at the right.
+  let sx = W - M;
+  if (d.qrUrl) {
+    const qr = await doc.embedPng(await QRCode.toBuffer(d.qrUrl, { type: "png", margin: 0, width: 360, errorCorrectionLevel: "M" }));
+    const q = 58;
+    page.drawImage(qr, { x: W - M - q, y: y - 36, width: q, height: q });
+    text("SCAN FOR LATEST REV", W - M - q + (q - bold.widthOfTextAtSize("SCAN FOR LATEST REV", 4.6)) / 2, y - 43, 4.6, bold, grey);
+    sx = W - M - q - 12;
+  }
+  right("STATUS", sx, y + 8, 7.5, bold, grey);
+  right((d.status || "Open").toUpperCase(), sx, y - 6, 13, bold, blue);
+  right(`Issued ${d.date}`, sx, y - 20, 8.5, reg, grey);
+  if (d.packageCode) right(`ID ${d.packageCode}`, sx, y - 31, 7.5, bold, ink);
   y -= 40;
-  const titleLines = wrap(safe(d.title), reg, 14, CW).slice(0, 2);
+  if (d.qrUrl) y -= 6;
+  const titleLines = wrap(safe(d.title), reg, 14, d.qrUrl ? CW - 80 : CW).slice(0, 2);
   for (const l of titleLines) { text(l, M, y, 14, reg); y -= 17; }
   y -= 8;
 
@@ -392,7 +406,7 @@ async function drawDefaultCover(d: CoverData) {
 
   // Footer.
   page.drawLine({ start: { x: M, y: 32 }, end: { x: W - M, y: 32 }, thickness: 0.5, color: hair });
-  text(`${d.submittalNumber}  |  Rev ${d.revision}  |  ${d.projectName}`, M, 22, 7, reg, grey);
+  text([d.submittalNumber, `Rev ${d.revision}`, d.packageCode, d.projectName].filter(Boolean).join("  |  "), M, 22, 7, reg, grey);
   right(`${d.companyName || "CenterPark Group"}  |  Submittal cover`, W - M, 22, 7, reg, grey);
   return doc;
 }

@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { createProject } from "@/app/actions/projects";
 import { MARKETS } from "@/lib/markets";
+import { ScanButton } from "@/components/ScanButton";
 import { ProjectTable, type ProjectRow } from "@/components/ProjectTable";
 
 export default async function Home() {
@@ -43,6 +44,11 @@ export default async function Home() {
           <h1 className="text-3xl font-semibold text-white">Projects</h1>
           <p className="mt-1 text-sm text-slate-500">Pick a project to build submittal packages or export its Forma log.</p>
         </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+        <form action="/find" className="relative">
+          <input name="q" className="input w-64" placeholder="Find a package by ID..." />
+        </form>
+        <ScanButton />
         {user.isCompanyAdmin && (
           <details className="group relative">
             <summary className="btn-primary cursor-pointer list-none px-4 py-2">+ New project</summary>
@@ -59,6 +65,7 @@ export default async function Home() {
             </div>
           </details>
         )}
+        </div>
       </div>
 
       {(projects.length > 0 || user.isCompanyAdmin) && <ProjectTable rows={rows} markets={MARKETS} />}

@@ -153,6 +153,7 @@ model Package {
   submittal     RequiredSubmittal @relation(fields: [submittalId], references: [id], onDelete: Cascade)
   submittalId   String
   revision      Int               @default(0)
+  code          String?           @unique // company-wide package ID printed on the cover, footers and QR code
   vendor        String            @default("")
   remarks       String            @default("")
   changeSummary String            @default("")

@@ -2,8 +2,11 @@ import { redirect } from "next/navigation";
 import { signIn, demoMode } from "@/auth";
 import { currentUser } from "@/lib/session";
 
-export default async function SignInPage() {
-  if (await currentUser()) redirect("/");
+export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const n = (await searchParams).next ?? "/";
+  // Only allow same-site paths so the link cannot send people elsewhere.
+  const next = n.startsWith("/") && !n.startsWith("//") ? n : "/";
+  if (await currentUser()) redirect(next);
   const entra = !!process.env.AUTH_MICROSOFT_ENTRA_ID_ID;
   const dev = demoMode;
   return (
@@ -18,7 +21,7 @@ export default async function SignInPage() {
           className="mt-5"
           action={async () => {
             "use server";
-            await signIn("microsoft-entra-id", { redirectTo: "/" });
+            await signIn("microsoft-entra-id", { redirectTo: next });
           }}
         >
           <button className="btn-primary w-full py-2">Sign in with Microsoft</button>
@@ -29,7 +32,7 @@ export default async function SignInPage() {
           className="mt-6 space-y-2.5"
           action={async (fd: FormData) => {
             "use server";
-            await signIn("demo", { email: fd.get("email"), role: fd.get("role"), redirectTo: "/" });
+            await signIn("demo", { email: fd.get("email"), role: fd.get("role"), redirectTo: next });
           }}
         >
           <div className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">Demo sign-in for testing. No Microsoft account needed.</div>

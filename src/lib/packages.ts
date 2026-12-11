@@ -16,6 +16,27 @@ export async function submittalNumber(s: RequiredSubmittal) {
   return `${s.specSection}-${String(idx || 1).padStart(2, "0")}`;
 }
 
+/** Public base URL of the app, used for QR codes. Set APP_URL to the final address before go-live. */
+export const appUrl = () => (process.env.APP_URL || process.env.AUTH_URL || "http://localhost:3000").replace(/\/+$/, "");
+
+/** Link a package's QR code points to. */
+export const packageLink = (code: string) => `${appUrl()}/p/${encodeURIComponent(code)}`;
+
+/**
+ * Company-wide package ID: CPG-<project no.>-<spec section>-<nn>-R<rev>, e.g. CPG-24117-334900-01-R1.
+ * Readable on a call, unique across every project; a letter is added in the rare case of a clash.
+ */
+export async function makePackageCode(project: Project, num: string, revision: number) {
+  const proj = project.number.replace(/[^A-Za-z0-9]/g, "").toUpperCase() || project.id.slice(-6).toUpperCase();
+  const sub = num.replace(/\s+/g, "").replace(/[^A-Za-z0-9-]/g, "").toUpperCase();
+  const base = `CPG-${proj}-${sub}-R${revision}`;
+  for (let i = 0; i < 26; i++) {
+    const code = i ? `${base}${String.fromCharCode(65 + i)}` : base;
+    if (!(await prisma.package.findUnique({ where: { code }, select: { id: true } }))) return code;
+  }
+  return `${base}-${Date.now().toString(36).toUpperCase()}`;
+}
+
 const fmtDate = (v: Date | null) => (v ? v.toLocaleDateString("en-US", { timeZone: "UTC" }) : "");
 
 async function coverData(pkg: Package, s: RequiredSubmittal, project: Project, creator: User, contents: CoverData["contents"]): Promise<CoverData> {
@@ -42,6 +63,8 @@ async function coverData(pkg: Package, s: RequiredSubmittal, project: Project, c
     requiredOnSiteDate: fmtDate(s.requiredOnJobSiteDate),
     leadTime: s.leadTimeDays != null ? `${s.leadTimeDays} days` : "",
     status: "Open",
+    packageCode: pkg.code ?? "",
+    qrUrl: pkg.code ? packageLink(pkg.code) : "",
     preparedBy: creator.name ?? creator.email,
     date: pkg.createdAt.toLocaleDateString("en-US"),
     pageCount: pkg.pageCount,
@@ -59,6 +82,7 @@ export async function renderFinal(packageId: string) {
   });
   if (!pkg.bodyFileKey) throw new Error("Package has no body file");
   const project = pkg.submittal.project;
+  if (!pkg.code) pkg.code = (await prisma.package.update({ where: { id: pkg.id }, data: { code: await makePackageCode(project, await submittalNumber(pkg.submittal), pkg.revision) } })).code;
 
   // Page ranges per source file for the contents list.
   const contents: CoverData["contents"] = [];
@@ -125,9 +149,10 @@ export async function buildPackage(opts: {
   // 3. Flag changed and new pages (only on resubmittals), stamp a footer on every page.
   const font = await body.embedFont(StandardFonts.HelveticaBold);
   const num = await submittalNumber(s);
+  const code = await makePackageCode(s.project, num, revision);
   body.getPages().forEach((p, i) => {
     if (prior && results[i].status !== "unchanged") drawRevisionFlag(p, font, revision);
-    drawFooter(p, font, `${num}  Rev ${revision}  |  Page ${i + 1} of ${pages.length}`);
+    drawFooter(p, font, `${num}  Rev ${revision}  |  ${code}  |  Page ${i + 1} of ${pages.length}`);
   });
   const bodyKey = await putFile(prefix, "body.pdf", await body.save());
 
@@ -136,6 +161,7 @@ export async function buildPackage(opts: {
     data: {
       submittalId: s.id,
       revision,
+      code,
       vendor: opts.vendor || s.responsibleContractor,
       remarks: opts.remarks,
       changeSummary,
