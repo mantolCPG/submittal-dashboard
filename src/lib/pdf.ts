@@ -323,22 +323,25 @@ async function drawDefaultCover(d: CoverData) {
     ["SUBMITTAL TYPE", d.type],
     ["RESPONSIBLE SUBCONTRACTOR / VENDOR", d.vendor],
     ["CENTERPARK COST CODE", d.costCode, d.costCodeDescription],
-    ["PURCHASING AGENT", d.purchaserName, d.purchaserEmail],
     ["SUBMITTED BY", d.preparedBy, d.date],
+    ["PURCHASING AGENT", d.purchaserName, d.purchaserEmail],
     ["REQUIRED APPROVAL", d.requiredApprovalDate],
     ["REQUIRED ON JOB SITE", d.requiredOnSiteDate],
     ["LEAD TIME", d.leadTime],
   ];
-  const colW = CW / 3, rowH = 34;
+  // Wide outer columns for long text (spec section, subcontractor, purchaser email); narrow middle column.
+  const colWs = [CW * 0.4, CW * 0.2, CW * 0.4];
+  const colX = [M, M + colWs[0], M + colWs[0] + colWs[1]];
+  const rowH = 34;
   const gridTop = y;
   cells.forEach(([label, value, sub], i) => {
-    const cx = M + (i % 3) * colW, cy = gridTop - Math.floor(i / 3) * rowH;
+    const cx = colX[i % 3], colW = colWs[i % 3], cy = gridTop - Math.floor(i / 3) * rowH;
     text(label, cx + 6, cy - 10, 6.5, bold, grey);
     text(fit(value || "-", bold, 9.5, colW - 12), cx + 6, cy - 22, 9.5, bold);
     if (sub) text(fit(sub, reg, 7, colW - 12), cx + 6, cy - 30.5, 7, reg, grey);
   });
   for (let r = 0; r <= 4; r++) page.drawLine({ start: { x: M, y: gridTop - r * rowH }, end: { x: W - M, y: gridTop - r * rowH }, thickness: r === 0 || r === 4 ? 0.9 : 0.5, color: r === 0 || r === 4 ? ink : hair });
-  for (let c = 1; c < 3; c++) page.drawLine({ start: { x: M + c * colW, y: gridTop }, end: { x: M + c * colW, y: gridTop - 4 * rowH }, thickness: 0.5, color: hair });
+  for (let c = 1; c < 3; c++) page.drawLine({ start: { x: colX[c], y: gridTop }, end: { x: colX[c], y: gridTop - 4 * rowH }, thickness: 0.5, color: hair });
   y = gridTop - 4 * rowH - 14;
 
   // Text sections with a colored side bar.
