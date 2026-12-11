@@ -19,6 +19,8 @@ Tracking, review workflows and reporting stay in Forma.
 
 Free Render services sleep after 15 minutes idle (the first visit after that takes about a minute) and do not keep uploaded files across restarts, and the free database expires after 30 days. It is for trying the app, not for real project data.
 
+**Install as a desktop app:** in Edge or Chrome, click **Install app** in the top bar (or the install icon in the address bar). Submittals then gets its own icon on the desktop and taskbar and opens in its own window. It is still the same website, so there is nothing to update on each computer.
+
 To turn on Claude-written revision summaries, add `ANTHROPIC_API_KEY` in the service's Environment settings.
 
 ## How the pieces connect

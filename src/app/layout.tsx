@@ -1,14 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { currentUser } from "@/lib/session";
 import { signOut } from "@/auth";
 import { NavLinks } from "@/components/NavLinks";
+import { InstallApp } from "@/components/InstallApp";
 
 export const metadata: Metadata = {
   title: "Submittals",
   description: "Build submittal packages and Forma import files",
+  appleWebApp: { capable: true, title: "Submittals", statusBarStyle: "black-translucent" },
 };
+
+export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
 function Logo() {
   return (
@@ -36,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Link>
             {user && <NavLinks admin={user.isCompanyAdmin} />}
             <div className="ml-auto flex items-center gap-3 text-sm">
+              <InstallApp />
               {user && (
                 <>
                   <div className="hidden text-right sm:block">
