@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireCompanyAdmin } from "@/lib/session";
 import { readTable } from "@/lib/sheets";
 import { parseRole, projectRoleFor } from "@/lib/roles";
+import { projectHeader, yesNo } from "@/lib/projects";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 
@@ -103,7 +104,9 @@ export async function uploadUsers(_prev: unknown, fd: FormData) {
   const me = await requireCompanyAdmin();
   const file = fd.get("file") as File | null;
   if (!file || file.size === 0) return { error: "Choose the filled-in template (.xlsx or .csv)." };
+  const projects = await prisma.project.findMany({ select: { id: true, number: true, name: true } });
   const { rows, matched } = await readTable(await file.arrayBuffer(), file.name, {
+    ...Object.fromEntries(projects.map((p) => [`p_${p.id}`, [projectHeader(p)]])),
     firstName: ["First Name", "First"],
     lastName: ["Last Name", "Last", "Surname"],
     email: ["Email", "Email Address", "E-mail"],
@@ -112,13 +115,12 @@ export async function uploadUsers(_prev: unknown, fd: FormData) {
   }, { sheetNames: ["Users"] });
   if (!matched.includes("email")) return { error: "The file needs an \"Email\" column. Download the template to see the layout." };
 
-  const projects = await prisma.project.findMany({ select: { id: true, number: true, name: true } });
   const findProject = (v: string) => {
     const n = v.trim().toLowerCase();
     return projects.find((p) => p.number.toLowerCase() === n) ?? projects.find((p) => p.name.toLowerCase() === n);
   };
   const problems: string[] = [];
-  let added = 0, updated = 0, joined = 0;
+  let added = 0, updated = 0, joined = 0, left = 0;
   for (const [i, r] of rows.entries()) {
     const line = i + 2;
     const email = (r.email ?? "").trim().toLowerCase();
@@ -137,6 +139,17 @@ export async function uploadUsers(_prev: unknown, fd: FormData) {
     };
     const user = await prisma.user.upsert({ where: { email }, update: data, create: { email, ...data } });
     if (existing) updated++; else added++;
+    // Yes/No grid: one column per project.
+    for (const p of projects) {
+      const v = yesNo(r[`p_${p.id}`]);
+      if (v === true) {
+        const prole = projectRoleFor(effRole);
+        await prisma.projectMember.upsert({ where: { projectId_userId: { projectId: p.id, userId: user.id } }, update: { role: prole }, create: { projectId: p.id, userId: user.id, role: prole } });
+        joined++;
+      } else if (v === false && user.id !== me.id) {
+        left += (await prisma.projectMember.deleteMany({ where: { projectId: p.id, userId: user.id } })).count;
+      }
+    }
     for (const ref of (r.projects ?? "").split(/[,;]+/).map((x) => x.trim()).filter(Boolean)) {
       const p = findProject(ref);
       if (!p) { problems.push(`Row ${line}: no project "${ref}".`); continue; }
@@ -146,6 +159,6 @@ export async function uploadUsers(_prev: unknown, fd: FormData) {
     }
   }
   revalidatePath("/admin/users");
-  const ok = `Added ${added} and updated ${updated} user${added + updated === 1 ? "" : "s"}${joined ? `, with ${joined} project assignment${joined === 1 ? "" : "s"}` : ""}.`;
+  const ok = `Added ${added} and updated ${updated} user${added + updated === 1 ? "" : "s"}${joined ? `, with ${joined} project assignment${joined === 1 ? "" : "s"}` : ""}${left ? `; removed ${left} project assignment${left === 1 ? "" : "s"}` : ""}.`;
   return problems.length ? { ok, error: problems.slice(0, 12).join(" ") + (problems.length > 12 ? ` (+${problems.length - 12} more)` : "") } : { ok };
 }
