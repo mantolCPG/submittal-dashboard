@@ -134,3 +134,6 @@ input[type="file"].file-input::file-selector-button {
   @apply mr-3 rounded-full px-3 py-1.5 text-[13px] font-medium text-slate-900 cursor-pointer border-0;
   background: rgb(255 255 255 / 0.10);
 }
+
+/* In-app tabs: pages shown inside a tab hide the app header, footer and staging banner. */
+html.embedded .app-chrome { display: none !important; }

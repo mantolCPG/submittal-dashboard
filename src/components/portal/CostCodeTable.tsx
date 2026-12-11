@@ -62,10 +62,10 @@ export function CostCodeTable({ rows }: { rows: CostCodeRow[] }) {
             {shown.map((r) => (
               <tr key={r.code} className={`border-b border-white/5 last:border-0 hover:bg-white/[0.03] ${r.active ? "" : "opacity-50"}`}>
                 <td className="whitespace-nowrap px-4 py-2.5 font-medium tabular-nums text-white">{r.code}</td>
-                <td className="px-4 py-2.5 text-slate-300">{r.description}{r.notes && <div className="text-[12px] text-slate-500">{r.notes}</div>}</td>
+                <td className="px-4 py-2.5 text-slate-800">{r.description}{r.notes && <div className="text-[12px] text-slate-500">{r.notes}</div>}</td>
                 <td className="px-4 py-2.5 text-slate-400">{r.division || "-"}</td>
                 <td className="px-4 py-2.5">
-                  <div className="text-slate-300">{r.purchaser || <span className="text-amber-700">Unassigned</span>}</div>
+                  <div className="text-slate-800">{r.purchaser || <span className="text-amber-700">Unassigned</span>}</div>
                   {r.email && <a href={`mailto:${r.email}`} className="text-[12px] text-slate-500 hover:text-brand-700">{r.email}</a>}
                 </td>
                 <td className="px-4 py-2.5 text-slate-400">{r.bundle || "-"}</td>

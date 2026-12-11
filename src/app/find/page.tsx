@@ -64,7 +64,7 @@ export default async function Find({ searchParams }: { searchParams: Promise<{ q
                       <Link href={`/projects/${p.submittal.projectId}/library/${p.id}`} className="font-mono text-[13px] font-medium text-white hover:text-brand-700">{p.code ?? `Rev ${p.revision}`}</Link>
                       {latest > p.revision && <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[11px] text-red-800">Superseded</span>}
                     </td>
-                    <td className="px-4 py-3 text-slate-300">{p.submittal.specSection} · {p.submittal.title} <span className="text-slate-500">· Rev {p.revision}</span></td>
+                    <td className="px-4 py-3 text-slate-800">{p.submittal.specSection} · {p.submittal.title} <span className="text-slate-500">· Rev {p.revision}</span></td>
                     <td className="px-4 py-3 text-slate-400">{p.submittal.project.name}</td>
                     <td className="px-4 py-3 text-slate-400">{p.vendor || "-"}</td>
                     <td className="px-4 py-3 text-slate-400">{p.createdAt.toLocaleDateString("en-US")}</td>

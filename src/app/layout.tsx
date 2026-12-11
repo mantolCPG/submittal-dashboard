@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { AppTabs } from "@/components/AppTabs";
 import "./globals.css";
 import { currentUser } from "@/lib/session";
 import { signOut } from "@/auth";
@@ -30,9 +32,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const user = await currentUser();
   const initials = (user?.name ?? user?.email ?? "?").split(/[\s@.]/).filter(Boolean).slice(0, 2).map((s) => s[0]?.toUpperCase()).join("");
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Inside an in-app tab (iframe) the header and footer are hidden; the outer window shows them. */}
+        <script dangerouslySetInnerHTML={{ __html: "if(window.self!==window.top)document.documentElement.classList.add('embedded')" }} />
+      </head>
       <body>
-        <header className="glass sticky top-0 z-30" style={{ borderBottom: "0.5px solid rgb(255 255 255 / 0.08)" }}>
+        <header className="app-chrome glass sticky top-0 z-30" style={{ borderBottom: "0.5px solid rgb(255 255 255 / 0.08)" }}>
           <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6">
             <Link href="/" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-white">
               <Logo />
@@ -64,10 +70,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         {APP_ENV === "staging" && (
-          <div className="bg-amber-500/90 px-6 py-1 text-center text-[12px] font-semibold text-black">STAGING: preview copy for testing. Changes here do not affect the live app.</div>
+          <div className="app-chrome bg-amber-500/90 px-6 py-1 text-center text-[12px] font-semibold text-black">STAGING: preview copy for testing. Changes here do not affect the live app.</div>
         )}
-        <main className="mx-auto max-w-7xl px-6 py-8">{children}</main>
-        <footer className="mx-auto max-w-7xl px-6 pb-8 pt-2 text-[11px] text-slate-500">
+        <Suspense>
+          <AppTabs>
+            <main className="mx-auto max-w-7xl px-6 py-8">{children}</main>
+          </AppTabs>
+        </Suspense>
+        <footer className="app-chrome mx-auto max-w-7xl px-6 pb-8 pt-2 text-[11px] text-slate-500">
           {APP_NAME} {APP_TAGLINE} · Version {APP_VERSION}{BUILD && ` (build ${BUILD})`}{APP_ENV !== "production" && ` · ${APP_ENV}`}
         </footer>
       </body>

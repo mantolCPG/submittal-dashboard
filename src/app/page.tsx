@@ -58,7 +58,7 @@ export default async function Home() {
             {recent.map((r) => (
               <li key={r.id} className="border-b border-white/5 last:border-0">
                 <Link href={`/projects/${r.submittal.projectId}/library/${r.id}`} className="flex items-center justify-between gap-4 px-5 py-3 text-sm hover:bg-white/[0.03]">
-                  <span className="truncate text-slate-300">{r.submittal.specSection} · {r.submittal.title} <span className="text-slate-500">· Rev {r.revision}</span></span>
+                  <span className="truncate text-slate-800">{r.submittal.specSection} · {r.submittal.title} <span className="text-slate-500">· Rev {r.revision}</span></span>
                   <span className="shrink-0 text-[12px] text-slate-500">{r.submittal.project.name} · {r.createdAt.toLocaleDateString("en-US")}</span>
                 </Link>
               </li>
