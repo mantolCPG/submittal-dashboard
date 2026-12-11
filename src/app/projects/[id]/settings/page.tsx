@@ -3,6 +3,7 @@ import { updateProject, deleteProject } from "@/app/actions/projects";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { prisma } from "@/lib/db";
 import { setProjectCover } from "@/app/actions/covers";
+import { MARKETS } from "@/lib/markets";
 
 export default async function Settings({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -15,7 +16,10 @@ export default async function Settings({ params }: { params: Promise<{ id: strin
         <h2 className="font-semibold sm:col-span-2">Project details</h2>
         <div><label className="label">Project name</label><input name="name" defaultValue={project.name} className="input" required /></div>
         <div><label className="label">Project number</label><input name="number" defaultValue={project.number} className="input" /></div>
-        <div><label className="label">CPG market</label><input name="market" defaultValue={project.market} className="input" /></div>
+        <div><label className="label">CPG market</label><select name="market" defaultValue={project.market} className="input">
+          <option value="">Choose a market</option>
+          {[...MARKETS, ...(project.market && !(MARKETS as readonly string[]).includes(project.market) ? [project.market] : [])].map((m) => <option key={m}>{m}</option>)}
+        </select></div>
         <div><label className="label">Prepared by</label><input name="preparedBy" defaultValue={project.preparedBy} className="input" /></div>
         <div><label className="label">Target submittal start</label><input name="targetStart" type="date" defaultValue={d(project.targetStart)} className="input" /></div>
         <div><label className="label">Default review cycle (days)</label><input name="reviewCycleDays" type="number" defaultValue={project.reviewCycleDays} className="input" /></div>

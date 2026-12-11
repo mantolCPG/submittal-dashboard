@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { createProject } from "@/app/actions/projects";
+import { MARKETS } from "@/lib/markets";
 
 export default async function Home() {
   const user = await requireUser();
@@ -56,7 +57,10 @@ export default async function Home() {
               <input name="name" required className="input" placeholder="Project name" />
               <div className="grid grid-cols-2 gap-2.5">
                 <input name="number" className="input" placeholder="Number" />
-                <input name="market" className="input" placeholder="CPG market" />
+                <select name="market" required defaultValue="" className="input">
+                  <option value="" disabled>CPG market</option>
+                  {MARKETS.map((m) => <option key={m}>{m}</option>)}
+                </select>
               </div>
               <button className="btn-primary w-full py-2">Create project</button>
             </form>
