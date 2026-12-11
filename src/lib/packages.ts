@@ -17,7 +17,7 @@ export async function submittalNumber(s: RequiredSubmittal) {
 }
 
 /** Public base URL of the app, used for QR codes. Set APP_URL to the final address before go-live. */
-export const appUrl = () => (process.env.APP_URL || process.env.AUTH_URL || "http://localhost:3000").replace(/\/+$/, "");
+export const appUrl = () => (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || process.env.AUTH_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 /** Link a package's QR code points to. */
 export const packageLink = (code: string) => `${appUrl()}/p/${encodeURIComponent(code)}`;
