@@ -1,4 +1,4 @@
-import { PDFDocument, PDFPage, StandardFonts, rgb, degrees, PDFFont, PDFName, PDFArray, PDFHexString, PDFRawStream, PDFRef } from "pdf-lib";
+import { PDFDocument, PDFPage, StandardFonts, rgb, degrees, pushGraphicsState, popGraphicsState, concatTransformationMatrix, PDFFont, PDFImage, PDFName, PDFArray, PDFHexString, PDFRawStream, PDFRef } from "pdf-lib";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import { promises as fs } from "fs";
@@ -180,6 +180,7 @@ export async function templateFieldNames(template: Uint8Array) {
 async function fillTemplate(template: Uint8Array, fieldMap: Record<string, string>, d: CoverData) {
   const doc = await PDFDocument.load(template, { ignoreEncryption: true });
   const form = doc.getForm();
+  const mark = await fs.readFile(path.join(process.cwd(), "assets", "company-mark-blue.png")).then((b) => doc.embedPng(b)).catch(() => null);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   for (const [fieldName, key] of Object.entries(fieldMap)) {
     try {
@@ -238,6 +239,42 @@ async function embedScriptFont(doc: PDFDocument, fallback: PDFFont): Promise<PDF
 
 const COMPANY_ADDRESS_DEFAULT = "302 Wingo Way, Suite 400|Mt. Pleasant, SC 29464|843-800-5311";
 
+/**
+ * CenterPark's certification, drawn as an inked rubber stamp: double border, slight tilt,
+ * applied automatically to every package the app builds.
+ */
+function drawCertStamp(page: PDFPage, box: { cx: number; cy: number; w: number; h: number }, color: ReturnType<typeof rgb>, bold: PDFFont, reg: PDFFont, date: string, mark: PDFImage | null) {
+  const ang = (-3 * Math.PI) / 180;
+  const cos = Math.cos(ang), sin = Math.sin(ang);
+  page.pushOperators(pushGraphicsState(), concatTransformationMatrix(cos, sin, -sin, cos, box.cx, box.cy));
+  const { w, h } = box;
+  const ink = { color, opacity: 0.92 };
+  const center = (t: string, y: number, size: number, f: PDFFont) => page.drawText(t, { x: -f.widthOfTextAtSize(t, size) / 2, y, size, font: f, ...ink });
+  const rule = (y: number) => page.drawLine({ start: { x: -w / 2 + 8, y }, end: { x: w / 2 - 8, y }, thickness: 0.6, ...ink });
+  page.drawRectangle({ x: -w / 2, y: -h / 2, width: w, height: h, borderColor: color, borderWidth: 1.8, borderOpacity: 0.92 });
+  page.drawRectangle({ x: -w / 2 + 3, y: -h / 2 + 3, width: w - 6, height: h - 6, borderColor: color, borderWidth: 0.6, borderOpacity: 0.92 });
+  let y = h / 2 - 8;
+  if (mark) {
+    const mh = 13, mw = (mark.width / mark.height) * mh;
+    y -= mh;
+    page.drawImage(mark, { x: -mw / 2, y, width: mw, height: mh, opacity: 0.92 });
+  }
+  y -= 9;
+  center("CENTERPARK GROUP", y, 8, bold);
+  y -= 7.5;
+  center("CONTRACTOR'S SUBMITTAL REVIEW", y, 4.6, bold);
+  y -= 4;
+  rule(y);
+  y -= 6.5;
+  const cert =
+    "CENTERPARK GROUP HAS REVIEWED THIS SUBMITTAL AND THE SUPPORTING DOCUMENTATION AND BELIEVES IT TO BE IN GENERAL CONFORMANCE WITH THE CONTRACT DOCUMENTS. " +
+    "REVIEW DOES NOT RELIEVE THE SUBCONTRACTOR OR SUPPLIER OF RESPONSIBILITY FOR DIMENSIONS, QUANTITIES, COORDINATION, OR COMPLIANCE WITH THE CONTRACT DOCUMENTS.";
+  for (const l of wrap(cert, reg, 4.1, w - 16)) { center(l, y, 4.1, reg); y -= 5; }
+  rule(-h / 2 + 18);
+  center(`REVIEWED  ${date}`, -h / 2 + 8.5, 6.2, bold);
+  page.pushOperators(popGraphicsState());
+}
+
 /** Review parties and the comment color each one is asked to use. */
 const PARTIES = [
   { name: "CENTERPARK", ink: "BLUE", color: rgb(0.0, 0.34, 0.7), tint: rgb(0.92, 0.95, 0.99) },
@@ -254,6 +291,7 @@ async function drawDefaultCover(d: CoverData) {
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const script = await embedScriptFont(doc, bold);
   const form = doc.getForm();
+  const mark = await fs.readFile(path.join(process.cwd(), "assets", "company-mark-blue.png")).then((b) => doc.embedPng(b)).catch(() => null);
   const ink = rgb(0.1, 0.11, 0.13);
   const grey = rgb(0.42, 0.45, 0.5);
   const hair = rgb(0.82, 0.84, 0.87);
@@ -399,8 +437,7 @@ async function drawDefaultCover(d: CoverData) {
     text(`COMMENTS IN ${p.ink}`, x + 8, sy + sh - 22, 6, reg, rgb(1, 1, 1));
     let ly = sy + sh - 40;
     if (i === 0) {
-      const cert = "CenterPark Group has completed the form above and provided supporting documentation for the products listed. All information is believed to be in accordance with the contract documents.";
-      for (const l of wrap(cert, reg, 6.3, sw - 14)) { text(l, x + 7, ly, 6.3, reg, ink); ly -= 8; }
+      drawCertStamp(page, { cx: x + sw / 2, cy: sy + 103, w: sw - 14, h: 114 }, p.color, bold, reg, d.date, mark);
     } else {
       // Fillable: one choice per reviewer (a radio group, so picking one clears the others).
       const group = form.createRadioGroup(`${p.name.toLowerCase()}.action`);
@@ -418,7 +455,7 @@ async function drawDefaultCover(d: CoverData) {
     }
     // Light hint in the open space where each party applies its stamp.
     const hint = "PLACE STAMP HERE";
-    text(hint, x + (sw - bold.widthOfTextAtSize(hint, 6.5)) / 2, sy + 68, 6.5, bold, rgb(0.74, 0.76, 0.79));
+    if (i > 0) text(hint, x + (sw - bold.widthOfTextAtSize(hint, 6.5)) / 2, sy + 68, 6.5, bold, rgb(0.74, 0.76, 0.79));
     // Signature and date lines at the bottom of every stamp.
     page.drawLine({ start: { x: x + 7, y: sy + 26 }, end: { x: x + sw - 7, y: sy + 26 }, thickness: 0.5, color: p.color });
     text("REVIEWED BY", x + 7, sy + 18, 5.8, bold, p.color);
