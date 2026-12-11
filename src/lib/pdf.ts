@@ -91,6 +91,16 @@ export type CoverData = {
   type: string;
   vendor: string;
   manager: string;
+  market: string;
+  description: string;
+  costCode: string;
+  costCodeDescription: string;
+  purchaserName: string;
+  purchaserEmail: string;
+  requiredApprovalDate: string;
+  requiredOnSiteDate: string;
+  leadTime: string;
+  status: string;
   preparedBy: string;
   date: string;
   pageCount: number;
@@ -112,6 +122,16 @@ export const COVER_FIELDS: { key: keyof CoverData; label: string }[] = [
   { key: "type", label: "Submittal type" },
   { key: "vendor", label: "Vendor / subcontractor" },
   { key: "manager", label: "Manager (purchasing agent)" },
+  { key: "market", label: "CPG market" },
+  { key: "description", label: "Description" },
+  { key: "costCode", label: "Cost code" },
+  { key: "costCodeDescription", label: "Cost code description" },
+  { key: "purchaserName", label: "Purchasing agent name" },
+  { key: "purchaserEmail", label: "Purchasing agent email" },
+  { key: "requiredApprovalDate", label: "Required approval date" },
+  { key: "requiredOnSiteDate", label: "Required on job site date" },
+  { key: "leadTime", label: "Lead time" },
+  { key: "status", label: "Status" },
   { key: "preparedBy", label: "Prepared by" },
   { key: "date", label: "Date" },
   { key: "pageCount", label: "Page count" },
@@ -189,70 +209,191 @@ function wrap(text: string, font: PDFFont, size: number, width: number): string[
 // Standard fonts only encode WinAnsi; strip anything else so a stray symbol cannot break the cover.
 const safe = (s: string) => s.replace(/[^\x20-\x7E\xA0-\xFF\n]/g, "");
 
-/** Built-in cover page used when the project has no uploaded template. */
+/** Company logo for the built-in cover: COMPANY_LOGO (PNG or JPG path) or assets/company-logo.png. */
+async function loadLogo(): Promise<{ bytes: Uint8Array; png: boolean } | null> {
+  const p = process.env.COMPANY_LOGO || path.join(process.cwd(), "assets", "company-logo.png");
+  try {
+    const bytes = new Uint8Array(await fs.readFile(p));
+    return { bytes, png: !/\.je?pg$/i.test(p) };
+  } catch {
+    return null;
+  }
+}
+
+const COMPANY_ADDRESS_DEFAULT = "302 Wingo Way, Suite 400|Mt. Pleasant, SC 29464|843-800-5311";
+
+/** Review parties and the comment color each one is asked to use. */
+const PARTIES = [
+  { name: "CENTERPARK", ink: "BLUE", color: rgb(0.0, 0.34, 0.7), tint: rgb(0.92, 0.95, 0.99) },
+  { name: "OWNER", ink: "RED", color: rgb(0.78, 0.1, 0.12), tint: rgb(0.99, 0.93, 0.93) },
+  { name: "ARCHITECT", ink: "GREEN", color: rgb(0.09, 0.52, 0.24), tint: rgb(0.92, 0.97, 0.93) },
+  { name: "ENGINEER", ink: "ORANGE", color: rgb(0.9, 0.44, 0.05), tint: rgb(0.99, 0.95, 0.9) },
+];
+
+/** Built-in CenterPark cover page, used when the project has no uploaded template. */
 async function drawDefaultCover(d: CoverData) {
   const doc = await PDFDocument.create();
   const page = doc.addPage([612, 792]);
   const reg = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const navy = rgb(0.06, 0.17, 0.31);
-  const grey = rgb(0.4, 0.45, 0.5);
-  const M = 48;
-  let y = 744;
-
-  page.drawRectangle({ x: 0, y: 742, width: 612, height: 50, color: navy });
-  page.drawText(safe(d.companyName || "SUBMITTAL"), { x: M, y: 762, size: 14, font: bold, color: rgb(1, 1, 1) });
-  page.drawText("SUBMITTAL TRANSMITTAL", { x: 612 - M - bold.widthOfTextAtSize("SUBMITTAL TRANSMITTAL", 12), y: 763, size: 12, font: bold, color: rgb(1, 1, 1) });
-  y = 712;
-
-  page.drawText(safe(`${d.submittalNumber}  -  Revision ${d.revision}`), { x: M, y, size: 18, font: bold, color: navy });
-  y -= 20;
-  for (const l of wrap(safe(d.title), reg, 12, 612 - 2 * M)) {
-    page.drawText(l, { x: M, y, size: 12, font: reg });
-    y -= 15;
-  }
-  y -= 8;
-
-  const rows: [string, string][] = [
-    ["Project", `${d.projectName}${d.projectNumber ? ` (${d.projectNumber})` : ""}`],
-    ["Spec section", `${d.specSection} ${d.specSectionName}`.trim()],
-    ["Submittal type", d.type],
-    ["Vendor / subcontractor", d.vendor],
-    ["Manager", d.manager],
-    ["Prepared by", d.preparedBy],
-    ["Date", d.date],
-    ["Pages", `${d.pageCount} (plus this cover)`],
-  ];
-  for (const [k, v] of rows) {
-    page.drawLine({ start: { x: M, y: y + 12 }, end: { x: 612 - M, y: y + 12 }, thickness: 0.5, color: rgb(0.85, 0.87, 0.9) });
-    page.drawText(k.toUpperCase(), { x: M, y, size: 8, font: bold, color: grey });
-    page.drawText(safe(v || "-"), { x: M + 150, y, size: 10, font: reg });
-    y -= 20;
-  }
-
-  const box = (label: string, text: string, minH: number, color = navy) => {
-    y -= 10;
-    page.drawText(label, { x: M, y, size: 9, font: bold, color });
-    y -= 6;
-    const lines = wrap(safe(text || "-"), reg, 9.5, 612 - 2 * M - 16).slice(0, 18);
-    const h = Math.max(minH, lines.length * 12 + 14);
-    page.drawRectangle({ x: M, y: y - h, width: 612 - 2 * M, height: h, borderColor: rgb(0.8, 0.82, 0.86), borderWidth: 0.75 });
-    let ly = y - 14;
-    for (const l of lines) {
-      page.drawText(l, { x: M + 8, y: ly, size: 9.5, font: reg });
-      ly -= 12;
-    }
-    y -= h + 6;
+  const ink = rgb(0.1, 0.11, 0.13);
+  const grey = rgb(0.42, 0.45, 0.5);
+  const hair = rgb(0.82, 0.84, 0.87);
+  const blue = PARTIES[0].color;
+  const red = PARTIES[1].color;
+  const W = 612, M = 36, CW = W - 2 * M;
+  const text = (t: string, x: number, y: number, size: number, font = reg, color = ink) =>
+    page.drawText(safe(t), { x, y, size, font, color });
+  const right = (t: string, xr: number, y: number, size: number, font = reg, color = ink) =>
+    text(t, xr - font.widthOfTextAtSize(safe(t), size), y, size, font, color);
+  const fit = (t: string, font: PDFFont, size: number, w: number) => {
+    let s = safe(t);
+    if (font.widthOfTextAtSize(s, size) <= w) return s;
+    while (s.length > 1 && font.widthOfTextAtSize(s + "...", size) > w) s = s.slice(0, -1);
+    return s + "...";
   };
 
-  box(d.revision > 0 ? `REVISION ${d.revision} SUMMARY  (changed sheets are flagged in red)` : "SUMMARY", d.changeSummary || "Initial submittal.", 48, d.revision > 0 ? rgb(0.75, 0.1, 0.1) : navy);
-  box("CONTENTS", d.contents.map((c) => `${c.name}  -  pages ${c.pages}`).join("\n"), 40);
-  box("REMARKS", d.remarks, 36);
+  // Header: logo left, address right, blue rule.
+  const logo = await loadLogo();
+  if (logo) {
+    const img = logo.png ? await doc.embedPng(logo.bytes) : await doc.embedJpg(logo.bytes);
+    const h = 34, w = (img.width / img.height) * h;
+    page.drawImage(img, { x: M, y: 742, width: Math.min(w, 220), height: h });
+  } else {
+    text(d.companyName || "SUBMITTAL", M, 752, 18, bold);
+  }
+  const addr = (process.env.COMPANY_ADDRESS ?? COMPANY_ADDRESS_DEFAULT).split("|").filter(Boolean);
+  addr.forEach((l, i) => right(l, W - M, 766 - i * 10, 7.5, reg, grey));
+  page.drawRectangle({ x: M, y: 728, width: CW, height: 2, color: blue });
 
-  // Blank review stamp area for the design team.
-  const sy = Math.max(y - 110, 40);
-  page.drawRectangle({ x: 612 - M - 220, y: sy, width: 220, height: 100, borderColor: rgb(0.8, 0.82, 0.86), borderWidth: 0.75 });
-  page.drawText("REVIEWER STAMP", { x: 612 - M - 212, y: sy + 88, size: 7, font: bold, color: grey });
+  // Title block.
+  let y = 700;
+  text("SUBMITTAL", M, y + 8, 7.5, bold, blue);
+  text(d.submittalNumber, M, y - 16, 24, bold);
+  const numW = bold.widthOfTextAtSize(safe(d.submittalNumber), 24);
+  const rev = `REV ${d.revision}`;
+  const pillW = bold.widthOfTextAtSize(rev, 10) + 16;
+  page.drawRectangle({ x: M + numW + 12, y: y - 18, width: pillW, height: 20, color: d.revision > 0 ? red : ink });
+  text(rev, M + numW + 20, y - 11.5, 10, bold, rgb(1, 1, 1));
+  // Status and date at the right.
+  right("STATUS", W - M, y + 8, 7.5, bold, grey);
+  right((d.status || "Open").toUpperCase(), W - M, y - 6, 13, bold, blue);
+  right(`Issued ${d.date}`, W - M, y - 20, 8.5, reg, grey);
+  y -= 40;
+  const titleLines = wrap(safe(d.title), reg, 14, CW).slice(0, 2);
+  for (const l of titleLines) { text(l, M, y, 14, reg); y -= 17; }
+  y -= 8;
+
+  // Information grid: 3 columns x 4 rows.
+  const cells: [string, string, string?][] = [
+    ["PROJECT", d.projectName],
+    ["PROJECT NO.", d.projectNumber],
+    ["CPG MARKET", d.market],
+    ["SPEC SECTION", `${d.specSection}  ${d.specSectionName}`.trim()],
+    ["SUBMITTAL TYPE", d.type],
+    ["RESPONSIBLE SUBCONTRACTOR / VENDOR", d.vendor],
+    ["CENTERPARK COST CODE", d.costCode, d.costCodeDescription],
+    ["PURCHASING AGENT", d.purchaserName, d.purchaserEmail],
+    ["SUBMITTED BY", d.preparedBy, d.date],
+    ["REQUIRED APPROVAL", d.requiredApprovalDate],
+    ["REQUIRED ON JOB SITE", d.requiredOnSiteDate],
+    ["LEAD TIME", d.leadTime],
+  ];
+  const colW = CW / 3, rowH = 34;
+  const gridTop = y;
+  cells.forEach(([label, value, sub], i) => {
+    const cx = M + (i % 3) * colW, cy = gridTop - Math.floor(i / 3) * rowH;
+    const highlight = label === "CENTERPARK COST CODE" || label === "PURCHASING AGENT";
+    if (highlight) page.drawRectangle({ x: cx, y: cy - rowH, width: colW, height: rowH, color: PARTIES[0].tint });
+    text(label, cx + 6, cy - 10, 6.5, bold, highlight ? blue : grey);
+    text(fit(value || "-", bold, 9.5, colW - 12), cx + 6, cy - 22, 9.5, bold);
+    if (sub) text(fit(sub, reg, 7, colW - 12), cx + 6, cy - 30.5, 7, reg, grey);
+  });
+  for (let r = 0; r <= 4; r++) page.drawLine({ start: { x: M, y: gridTop - r * rowH }, end: { x: W - M, y: gridTop - r * rowH }, thickness: r === 0 || r === 4 ? 0.9 : 0.5, color: r === 0 || r === 4 ? ink : hair });
+  for (let c = 1; c < 3; c++) page.drawLine({ start: { x: M + c * colW, y: gridTop }, end: { x: M + c * colW, y: gridTop - 4 * rowH }, thickness: 0.5, color: hair });
+  y = gridTop - 4 * rowH - 14;
+
+  // Text sections with a colored side bar.
+  const section = (label: string, body: string, color: typeof ink, maxLines: number) => {
+    text(label, M, y, 7.5, bold, color);
+    y -= 11;
+    const lines = wrap(safe(body), reg, 8.5, CW - 14);
+    const shown = lines.slice(0, maxLines);
+    if (lines.length > maxLines) shown[maxLines - 1] = fit(shown[maxLines - 1] + " ...", reg, 8.5, CW - 14);
+    const h = shown.length * 11 + 4;
+    page.drawRectangle({ x: M, y: y - h + 9, width: 2.5, height: h, color });
+    shown.forEach((l, i) => text(l, M + 10, y - i * 11, 8.5));
+    y -= h + 10;
+  };
+  const desc = [d.description, d.remarks].filter(Boolean).join("\n");
+  if (desc) section("DESCRIPTION / REMARKS", desc, blue, 4);
+  if (d.revision > 0) section(`REVISION ${d.revision} - WHAT CHANGED  (revised sheets are flagged in red at the top corner)`, d.changeSummary || "See flagged sheets.", red, 7);
+  else section("SUMMARY", d.changeSummary || "Initial submittal.", blue, 3);
+
+  // Items included table, filling the space above the stamps.
+  const stampTop = 238;
+  text("ITEMS INCLUDED", M, y, 7.5, bold, blue);
+  right(`${d.pageCount} page${d.pageCount === 1 ? "" : "s"} plus this cover`, W - M, y, 7.5, reg, grey);
+  y -= 6;
+  page.drawRectangle({ x: M, y: y - 14, width: CW, height: 14, color: rgb(0.95, 0.96, 0.97) });
+  text("NO.", M + 6, y - 10, 6.5, bold, grey);
+  text("DOCUMENT", M + 34, y - 10, 6.5, bold, grey);
+  right("PAGES", W - M - 6, y - 10, 6.5, bold, grey);
+  y -= 14;
+  const rowsFit = Math.max(1, Math.floor((y - stampTop - 14) / 13));
+  const items = d.contents.length ? d.contents : [{ name: "-", pages: "" }];
+  const shownItems = items.length > rowsFit ? items.slice(0, rowsFit - 1) : items;
+  shownItems.forEach((c, i) => {
+    y -= 13;
+    text(String(i + 1), M + 6, y + 3.5, 8.5, reg, grey);
+    text(fit(c.name, reg, 8.5, CW - 110), M + 34, y + 3.5, 8.5);
+    right(c.pages, W - M - 6, y + 3.5, 8.5);
+    page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 0.4, color: hair });
+  });
+  if (shownItems.length < items.length) {
+    y -= 13;
+    text(`+ ${items.length - shownItems.length} more documents (see bookmarks / page footers)`, M + 34, y + 3.5, 8, reg, grey);
+  }
+
+  // Review stamps, one color per party.
+  const gap = 8, sw = (CW - 3 * gap) / 4, sh = 190, sy = stampTop - sh;
+  text("REVIEW STAMPS  -  each reviewer please comment in your assigned color", M, stampTop + 6, 7.5, bold, ink);
+  PARTIES.forEach((p, i) => {
+    const x = M + i * (sw + gap);
+    page.drawRectangle({ x, y: sy, width: sw, height: sh, color: p.tint, borderColor: p.color, borderWidth: 0.8 });
+    page.drawRectangle({ x, y: sy + sh - 26, width: sw, height: 26, color: p.color });
+    text(p.name, x + 8, sy + sh - 13, 9, bold, rgb(1, 1, 1));
+    text(`COMMENTS IN ${p.ink}`, x + 8, sy + sh - 22, 6, reg, rgb(1, 1, 1));
+    let ly = sy + sh - 40;
+    if (i === 0) {
+      const cert = "CenterPark Group has completed the form above and provided supporting documentation for the products listed. All information is believed to be in accordance with the contract documents.";
+      for (const l of wrap(cert, reg, 6.3, sw - 14)) { text(l, x + 7, ly, 6.3, reg, ink); ly -= 8; }
+      ly -= 10;
+      for (const who of ["PURCHASING REVIEWER", "CONSTRUCTION REVIEWER"]) {
+        page.drawLine({ start: { x: x + 7, y: ly }, end: { x: x + sw - 7, y: ly }, thickness: 0.5, color: p.color });
+        text(who, x + 7, ly - 8, 5.8, bold, p.color);
+        ly -= 28;
+      }
+    } else {
+      for (const opt of ["No exceptions taken", "Make corrections noted", "Revise and resubmit", "Rejected"]) {
+        page.drawRectangle({ x: x + 7, y: ly - 1, width: 7, height: 7, borderColor: p.color, borderWidth: 0.7 });
+        text(opt, x + 19, ly, 7, reg, ink);
+        ly -= 12;
+      }
+    }
+    // Signature and date lines at the bottom of every stamp.
+    if (i > 0) {
+      page.drawLine({ start: { x: x + 7, y: sy + 26 }, end: { x: x + sw - 7, y: sy + 26 }, thickness: 0.5, color: p.color });
+      text("REVIEWED BY", x + 7, sy + 18, 5.8, bold, p.color);
+    }
+    text("DATE", x + 7, sy + 6, 5.8, bold, p.color);
+    page.drawLine({ start: { x: x + 30, y: sy + 6 }, end: { x: x + sw - 7, y: sy + 6 }, thickness: 0.5, color: p.color });
+  });
+
+  // Footer.
+  page.drawLine({ start: { x: M, y: 32 }, end: { x: W - M, y: 32 }, thickness: 0.5, color: hair });
+  text(`${d.submittalNumber}  |  Rev ${d.revision}  |  ${d.projectName}`, M, 22, 7, reg, grey);
+  right(`${d.companyName || "CenterPark Group"}  |  Submittal cover`, W - M, 22, 7, reg, grey);
   return doc;
 }
 

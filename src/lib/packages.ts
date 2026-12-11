@@ -16,6 +16,8 @@ export async function submittalNumber(s: RequiredSubmittal) {
   return `${s.specSection}-${String(idx || 1).padStart(2, "0")}`;
 }
 
+const fmtDate = (v: Date | null) => (v ? v.toLocaleDateString("en-US", { timeZone: "UTC" }) : "");
+
 async function coverData(pkg: Package, s: RequiredSubmittal, project: Project, creator: User, contents: CoverData["contents"]): Promise<CoverData> {
   const mgr = (await loadManagerResolver(project.id))(s);
   return {
@@ -30,6 +32,16 @@ async function coverData(pkg: Package, s: RequiredSubmittal, project: Project, c
     type: s.type,
     vendor: pkg.vendor || s.responsibleContractor,
     manager: mgr.name && mgr.value && mgr.name !== mgr.value ? `${mgr.name} (${mgr.value})` : mgr.name || mgr.value,
+    market: project.market,
+    description: s.description,
+    costCode: mgr.costCode ?? "",
+    costCodeDescription: mgr.costCode ? (await prisma.costCode.findUnique({ where: { code: mgr.costCode } }))?.description ?? "" : "",
+    purchaserName: mgr.name || "",
+    purchaserEmail: mgr.value && mgr.value !== mgr.name ? mgr.value : "",
+    requiredApprovalDate: fmtDate(s.requiredApprovalDate),
+    requiredOnSiteDate: fmtDate(s.requiredOnJobSiteDate),
+    leadTime: s.leadTimeDays != null ? `${s.leadTimeDays} days` : "",
+    status: "Open",
     preparedBy: creator.name ?? creator.email,
     date: pkg.createdAt.toLocaleDateString("en-US"),
     pageCount: pkg.pageCount,
