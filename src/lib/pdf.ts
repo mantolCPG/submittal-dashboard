@@ -226,7 +226,7 @@ async function loadLogo(): Promise<{ bytes: Uint8Array; png: boolean } | null> {
   }
 }
 
-/** Signature-style font for the CenterPark "Reviewed by" name (Great Vibes, SIL Open Font License). */
+/** Signature-style font for the Center Park "Reviewed by" name (Great Vibes, SIL Open Font License). */
 async function embedScriptFont(doc: PDFDocument, fallback: PDFFont): Promise<PDFFont> {
   try {
     doc.registerFontkit(fontkit);
@@ -240,13 +240,12 @@ async function embedScriptFont(doc: PDFDocument, fallback: PDFFont): Promise<PDF
 const COMPANY_ADDRESS_DEFAULT = "302 Wingo Way, Suite 400|Mt. Pleasant, SC 29464|843-800-5311";
 
 /**
- * CenterPark's certification, drawn as an inked rubber stamp: double border, slight tilt,
+ * Center Park's certification, drawn as an inked rubber stamp with a double border,
  * applied automatically to every package the app builds.
  */
 function drawCertStamp(page: PDFPage, box: { cx: number; cy: number; w: number; h: number }, color: ReturnType<typeof rgb>, bold: PDFFont, reg: PDFFont, date: string, mark: PDFImage | null) {
-  const ang = (-3 * Math.PI) / 180;
-  const cos = Math.cos(ang), sin = Math.sin(ang);
-  page.pushOperators(pushGraphicsState(), concatTransformationMatrix(cos, sin, -sin, cos, box.cx, box.cy));
+  // Drawn around the box center (no tilt).
+  page.pushOperators(pushGraphicsState(), concatTransformationMatrix(1, 0, 0, 1, box.cx, box.cy));
   const { w, h } = box;
   const ink = { color, opacity: 0.92 };
   const center = (t: string, y: number, size: number, f: PDFFont) => page.drawText(t, { x: -f.widthOfTextAtSize(t, size) / 2, y, size, font: f, ...ink });
@@ -260,14 +259,14 @@ function drawCertStamp(page: PDFPage, box: { cx: number; cy: number; w: number; 
     page.drawImage(mark, { x: -mw / 2, y, width: mw, height: mh, opacity: 0.92 });
   }
   y -= 9;
-  center("CENTERPARK GROUP", y, 8, bold);
+  center("CENTER PARK GROUP", y, 8, bold);
   y -= 7.5;
   center("CONTRACTOR'S SUBMITTAL REVIEW", y, 4.6, bold);
   y -= 4;
   rule(y);
   y -= 6.5;
   const cert =
-    "CENTERPARK GROUP HAS REVIEWED THIS SUBMITTAL AND THE SUPPORTING DOCUMENTATION AND BELIEVES IT TO BE IN GENERAL CONFORMANCE WITH THE CONTRACT DOCUMENTS. " +
+    "CENTER PARK GROUP HAS REVIEWED THIS SUBMITTAL AND THE SUPPORTING DOCUMENTATION AND BELIEVES IT TO BE IN GENERAL CONFORMANCE WITH THE CONTRACT DOCUMENTS. " +
     "REVIEW DOES NOT RELIEVE THE SUBCONTRACTOR OR SUPPLIER OF RESPONSIBILITY FOR DIMENSIONS, QUANTITIES, COORDINATION, OR COMPLIANCE WITH THE CONTRACT DOCUMENTS.";
   for (const l of wrap(cert, reg, 4.1, w - 16)) { center(l, y, 4.1, reg); y -= 5; }
   rule(-h / 2 + 18);
@@ -277,13 +276,13 @@ function drawCertStamp(page: PDFPage, box: { cx: number; cy: number; w: number; 
 
 /** Review parties and the comment color each one is asked to use. */
 const PARTIES = [
-  { name: "CENTERPARK", ink: "BLUE", color: rgb(0.0, 0.34, 0.7), tint: rgb(0.92, 0.95, 0.99) },
+  { name: "CENTER PARK", ink: "BLUE", color: rgb(0.0, 0.34, 0.7), tint: rgb(0.92, 0.95, 0.99) },
   { name: "OWNER", ink: "RED", color: rgb(0.78, 0.1, 0.12), tint: rgb(0.99, 0.93, 0.93) },
   { name: "ARCHITECT", ink: "GREEN", color: rgb(0.09, 0.52, 0.24), tint: rgb(0.92, 0.97, 0.93) },
   { name: "ENGINEER", ink: "ORANGE", color: rgb(0.9, 0.44, 0.05), tint: rgb(0.99, 0.95, 0.9) },
 ];
 
-/** Built-in CenterPark cover page, used when the project has no uploaded template. */
+/** Built-in Center Park cover page, used when the project has no uploaded template. */
 async function drawDefaultCover(d: CoverData) {
   const doc = await PDFDocument.create();
   const page = doc.addPage([612, 792]);
@@ -295,7 +294,7 @@ async function drawDefaultCover(d: CoverData) {
   const ink = rgb(0.1, 0.11, 0.13);
   const grey = rgb(0.42, 0.45, 0.5);
   const hair = rgb(0.82, 0.84, 0.87);
-  const blue = ink; // the form itself stays black; only the CenterPark stamp is blue
+  const blue = ink; // the form itself stays black; only the Center Park stamp is blue
   const red = PARTIES[1].color;
   const W = 612, M = 36, CW = W - 2 * M;
   const text = (t: string, x: number, y: number, size: number, font = reg, color = ink) =>
@@ -339,7 +338,7 @@ async function drawDefaultCover(d: CoverData) {
     page.drawImage(qr, { x: W - M - q, y: y - 36, width: q, height: q });
     const cap = (t: string, yy: number, f = bold) => right(t, W - M, yy, 4.6, f, grey);
     cap("SCAN FOR LATEST REV", y - 43);
-    cap("CENTERPARK INTERNAL USE ONLY", y - 49, reg);
+    cap("CENTER PARK INTERNAL USE ONLY", y - 49, reg);
     sx = W - M - q - 12;
   }
   right("STATUS", sx, y + 8, 7.5, bold, grey);
@@ -360,7 +359,7 @@ async function drawDefaultCover(d: CoverData) {
     ["SPEC SECTION", `${d.specSection}  ${d.specSectionName}`.trim()],
     ["SUBMITTAL TYPE", d.type],
     ["RESPONSIBLE SUBCONTRACTOR / VENDOR", d.vendor],
-    ["CENTERPARK COST CODE", d.costCode, d.costCodeDescription],
+    ["CENTER PARK COST CODE", d.costCode, d.costCodeDescription],
     ["SUBMITTED BY", d.preparedBy, d.date],
     ["PURCHASING AGENT", d.purchaserName, d.purchaserEmail],
     ["REQUIRED APPROVAL", d.requiredApprovalDate],
@@ -461,7 +460,7 @@ async function drawDefaultCover(d: CoverData) {
     text("REVIEWED BY", x + 7, sy + 18, 5.8, bold, p.color);
     text("DATE", x + 7, sy + 6, 5.8, bold, p.color);
     page.drawLine({ start: { x: x + 30, y: sy + 6 }, end: { x: x + sw - 7, y: sy + 6 }, thickness: 0.5, color: p.color });
-    // CenterPark signs its own stamp: the person who built the package, on the day it was built.
+    // Center Park signs its own stamp: the person who built the package, on the day it was built.
     if (i === 0) {
       const who = safe(d.preparedBy);
       if (who) {
@@ -476,7 +475,7 @@ async function drawDefaultCover(d: CoverData) {
   // Footer.
   page.drawLine({ start: { x: M, y: 32 }, end: { x: W - M, y: 32 }, thickness: 0.5, color: hair });
   text([d.submittalNumber, `Rev ${d.revision}`, d.packageCode, d.projectName].filter(Boolean).join("  |  "), M, 22, 7, reg, grey);
-  right(`${d.companyName || "CenterPark Group"}  |  Submittal cover`, W - M, 22, 7, reg, grey);
+  right(`${d.companyName || "Center Park Group"}  |  Submittal cover`, W - M, 22, 7, reg, grey);
   return { doc, links };
 }
 

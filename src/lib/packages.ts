@@ -42,7 +42,7 @@ const fmtDate = (v: Date | null) => (v ? v.toLocaleDateString("en-US", { timeZon
 async function coverData(pkg: Package, s: RequiredSubmittal, project: Project, creator: User, contents: CoverData["contents"]): Promise<CoverData> {
   const mgr = (await loadManagerResolver(project.id))(s);
   return {
-    companyName: process.env.COMPANY_NAME ?? "",
+    companyName: (process.env.COMPANY_NAME ?? "").replace(/CenterPark/gi, "Center Park"), // always two words
     projectName: project.name,
     projectNumber: project.number,
     submittalNumber: await submittalNumber(s),
